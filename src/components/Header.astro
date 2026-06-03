@@ -1,0 +1,46 @@
+---
+import { nav, site } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="border-b border-gold/30 bg-parchment-dark/80">
+  <div class="site-wrap flex flex-col gap-5 py-6 sm:flex-row sm:items-end sm:justify-between">
+    <a href="/" class="group max-w-md">
+      <p class="font-display text-3xl font-semibold leading-none text-ink transition group-hover:text-terracotta sm:text-4xl">
+        {site.title}
+      </p>
+      <p class="mt-1.5 font-display text-lg italic text-ink-muted">{site.tagline}</p>
+    </a>
+
+    <nav aria-label="Main" class="border-t border-gold/20 pt-4 sm:border-0 sm:pt-0">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          nav.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(item.href);
+
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    'font-display text-lg transition',
+                    isActive
+                      ? 'font-semibold text-terracotta underline decoration-gold/60 underline-offset-4'
+                      : 'text-ink-soft hover:text-terracotta',
+                  ]}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

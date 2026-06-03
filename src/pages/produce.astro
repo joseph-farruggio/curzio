@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { produceTopics } from '../data/site';
+---
+
+<Layout
+  title="Garden & Market"
+  description="Fresh, organically grown produce from Kenosha — nutrition, local food, and community education."
+>
+  <PageHeader
+    label="Kenosha, Wisconsin"
+    title="Fresh garden produce"
+    lead="Organically grown, locally harvested — and a lifelong belief that good food is the best medicine."
+  />
+
+  <div class="site-wrap space-y-10 pb-16">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <blockquote class="content-panel max-w-2xl border-l-4 border-terracotta bg-terracotta/5">
+        <p class="font-display text-2xl font-semibold leading-snug text-ink sm:text-3xl">
+          30 years without missing a day of work.
+        </p>
+      </blockquote>
+      <img
+        src="/images/nblogo150.jpg"
+        alt=""
+        class="mx-auto rounded-sm border border-gold/40 bg-white p-3 shadow-card sm:mx-0"
+        width="150"
+        height="112"
+      />
+    </div>
+
+    <section class="grid gap-6 md:grid-cols-2">
+      <article class="content-panel">
+        <h2 class="font-display text-2xl font-semibold text-olive">Nutrition first</h2>
+        <div class="prose-curzio mt-4">
+          <p>
+            Nutrition plays the major role in keeping your immune system at its highest level — so
+            that you don't need drugs to cure disease.
+            <strong>Don't get sick in the first place.</strong> I have been able to prevent disease
+            without drugs for 30 years, and counting.
+          </p>
+        </div>
+      </article>
+
+      <article class="content-panel">
+        <h2 class="font-display text-2xl font-semibold text-olive">Our mission</h2>
+        <div class="prose-curzio mt-4">
+          <p>
+            To educate our community on how to eat well: what is in season, what is grown locally,
+            and how to cook and enjoy the gifts of the garden.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <article class="content-panel prose-curzio">
+      <p>
+        Only locally grown produce, harvested and brought to market within 24 hours, can ensure the
+        maximum content of nutrients.
+      </p>
+      <p>
+        The public deserves to know what is fresh — and what has been stored for weeks or months,
+        sometimes over a year, before it reaches the grocery shelf.
+      </p>
+      <p>
+        Healthy food and healthy cooking is the best medicine one can buy. I would rather spend
+        more on quality food than on quality medicine.
+      </p>
+    </article>
+
+    <section class="content-panel">
+      <h2 class="font-display text-2xl font-semibold text-ink">Weekly eNews</h2>
+      <div class="prose-curzio mt-4">
+        <p>
+          During market season I send a free newsletter to subscribers every week — recipes, what is
+          in season, cooking tips, and news from the harbor.
+        </p>
+      </div>
+
+      <h3 class="mt-8 font-display text-xl text-ink-soft">Topics covered</h3>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {
+          produceTopics.map((topic) => (
+            <li class="rounded-sm border border-gold/25 bg-parchment px-4 py-3 text-ink-soft">
+              {topic}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="https://www.kenoshaharbormarket.com/"
+          class="btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Kenosha HarborMarket
+        </a>
+        <a href="/" class="btn-secondary">← Back home</a>
+      </div>
+    </section>
+  </div>
+</Layout>

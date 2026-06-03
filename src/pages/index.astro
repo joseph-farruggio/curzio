@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { linkGroups, site } from '../data/site';
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="border-b border-gold/25 bg-gradient-to-b from-parchment-dark/60 to-parchment">
+    <div class="site-wrap page-pad">
+      <p class="section-label mb-4">Benvenuti · Welcome</p>
+
+      <div class="grid gap-10 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-14">
+        <div class="space-y-6">
+          <h1 class="font-display text-[2.75rem] font-semibold leading-[1.1] text-ink sm:text-6xl">
+            A few places I am proud to be connected with.
+          </h1>
+          <p class="max-w-xl text-lead text-ink-soft">
+            This is my corner of the internet — a simple page where friends, neighbors, and curious
+            visitors can find the work I care about: wellness, fresh food from the garden, community
+            on the lakefront, and the long story behind an Italian name.
+          </p>
+          <p class="max-w-xl text-body text-ink-muted">
+            I have spent decades in {site.location}, with roots that still pull toward {site.heritage}.
+            If something here catches your eye, follow the links below.
+          </p>
+        </div>
+
+        <figure class="lg:pt-2">
+          <div class="overflow-hidden rounded-sm border-4 border-white bg-white p-2 shadow-frame">
+            <img
+              src="/images/lake-lugano.jpg"
+              alt="Lake Lugano, Switzerland"
+              class="block w-full"
+              width="433"
+              height="153"
+            />
+          </div>
+          <figcaption class="mt-4 text-center font-display text-lg italic text-ink-muted">
+            Lake Lugano — a view toward home.
+            <a
+              href="https://www.montebre.ch/"
+              class="mt-1 block text-terracotta transition hover:text-terracotta-dark"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Monte Bre
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Link groups -->
+  {
+    linkGroups.map((group, index) => (
+      <section
+        class:list={[
+          'site-wrap page-pad',
+          index > 0 && 'border-t border-gold/20',
+          index % 2 === 1 && 'bg-parchment-dark/40',
+        ]}
+        aria-labelledby={`group-${group.id}`}
+      >
+        <div class="mb-8 max-w-xl">
+          <p class="section-label">{group.subtitle}</p>
+          <h2 id={`group-${group.id}`} class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+            {group.title}
+          </h2>
+        </div>
+
+        <ul class="grid gap-5">
+          {group.links.map((link) => (
+            <li>
+              <LinkCard link={link} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <!-- Heritage aside -->
+  <section class="border-t border-gold/25 bg-wine text-parchment">
+    <div class="site-wrap page-pad">
+      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div class="space-y-4">
+          <p class="font-display text-sm uppercase tracking-[0.28em] text-gold-light">Heritage</p>
+          <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">
+            The name Curzio
+          </h2>
+          <p class="max-w-lg text-lg leading-relaxed text-parchment/90">
+            From the Latin <em>Curtius</em> to Italian <em>Curzio</em>, German <em>Kurt</em>, and
+            English <em>Curt</em> — a name carried through centuries of European history.
+          </p>
+        </div>
+        <a href="/history" class="btn-secondary border-parchment/40 text-parchment hover:border-parchment hover:bg-parchment/10">
+          Read the story
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact strip -->
+  <section class="site-wrap page-pad text-center">
+    <p class="font-display text-2xl text-ink">Questions, or want to say hello?</p>
+    <a href={`mailto:${site.email}`} class="btn-primary mt-6">
+      {site.email}
+    </a>
+  </section>
+</Layout>

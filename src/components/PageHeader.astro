@@ -1,0 +1,17 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  lead?: string;
+}
+
+const { label, title, lead } = Astro.props;
+---
+
+<header class="site-wrap page-pad pb-8">
+  {label && <p class="section-label mb-3">{label}</p>}
+  <h1 class="max-w-2xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
+    {title}
+  </h1>
+  {lead && <p class="mt-5 max-w-2xl text-lead text-ink-soft">{lead}</p>}
+</header>

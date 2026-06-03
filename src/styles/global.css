@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-parchment font-body text-body text-ink antialiased;
+    background-image: theme('backgroundImage.grain');
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-4 outline-terracotta;
+  }
+}
+
+@layer components {
+  .site-wrap {
+    @apply mx-auto max-w-4xl px-5 sm:px-8;
+  }
+
+  .page-pad {
+    @apply py-12 sm:py-16;
+  }
+
+  .prose-curzio {
+    @apply space-y-5 text-body leading-relaxed text-ink-soft;
+  }
+
+  .prose-curzio strong {
+    @apply font-semibold text-ink;
+  }
+
+  .ornament {
+    @apply flex items-center gap-4 text-gold;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    @apply h-px flex-1 bg-gold/40;
+  }
+
+  .link-card {
+    @apply relative block rounded-sm border border-gold/30 bg-white/70 p-6 shadow-card transition duration-300;
+    @apply hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white hover:shadow-lg;
+  }
+
+  .link-card-arrow {
+    @apply ml-1 inline-block transition-transform group-hover:translate-x-1;
+  }
+
+  .section-label {
+    @apply font-display text-sm uppercase tracking-[0.28em] text-terracotta;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-sm border border-terracotta bg-terracotta px-6 py-3;
+    @apply font-display text-lg font-semibold text-white transition;
+    @apply hover:bg-terracotta-dark hover:border-terracotta-dark;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-sm border border-gold/50 bg-transparent px-6 py-3;
+    @apply font-display text-lg text-ink transition;
+    @apply hover:border-gold hover:bg-gold/10;
+  }
+
+  .content-panel {
+    @apply rounded-sm border border-gold/25 bg-white/60 p-7 shadow-card sm:p-9;
+  }
+}
