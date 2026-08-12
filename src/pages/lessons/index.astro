@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { seriesList, seriesPath } from '../../data/lessons';
+
+const sorted = [...seriesList].sort((a, b) => a.sortOrder - b.sortOrder);
+---
+
+<Layout
+  title="Lessons"
+  description="Parliamo Italiano lesson series — organized by topic and lesson number."
+>
+  <PageHeader
+    label="Library"
+    title="Lesson series"
+    lead="Materials are organized by topic (series) and lesson number. Print each lesson, practice aloud, and bring homework to class."
+  />
+
+  <div class="site-wrap space-y-6 pb-16">
+    <ul class="grid gap-5">
+      {
+        sorted.map((series) => {
+          const published = series.status === 'published';
+          const href = published ? seriesPath(series.id) : undefined;
+
+          const inner = (
+            <>
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-2">
+                  <p class="section-label">{series.levelLabel}</p>
+                  <h2 class="font-display text-2xl font-semibold text-ink group-hover:text-flag-green sm:text-3xl">
+                    {series.title}
+                  </h2>
+                  <p class="max-w-2xl text-ink-soft">{series.description}</p>
+                </div>
+                <span
+                  class:list={[
+                    'shrink-0 rounded-sm border px-3 py-1 font-display text-sm uppercase tracking-wider',
+                    published
+                      ? 'border-flag-green/30 bg-flag-green-soft text-flag-green-dark'
+                      : 'border-ink/10 text-ink-muted',
+                  ]}
+                >
+                  {published
+                    ? `${series.lessons.length} lesson${series.lessons.length === 1 ? '' : 's'}`
+                    : 'Coming soon'}
+                </span>
+              </div>
+              {published && (
+                <p class="mt-5 font-display text-lg text-flag-green">
+                  Open series
+                  <span class="link-card-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </p>
+              )}
+            </>
+          );
+
+          return (
+            <li>
+              {href ? (
+                <a href={href} class="link-card group block">
+                  {inner}
+                </a>
+              ) : (
+                <div class="content-panel opacity-90">{inner}</div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="text-center">
+      <a href="/method" class="btn-secondary">How to use these lessons</a>
+    </p>
+  </div>
+</Layout>

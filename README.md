@@ -1,6 +1,6 @@
-# Curzio.com rebuild
+# Parliamo Italiano — curzio.com
 
-Static Astro site rebuilt from the [Wayback Machine snapshot (Feb 17, 2026)](https://web.archive.org/web/20260217150717/http://www.curzio.com/).
+Static Astro site for **Parliamo Italiano** teaching materials by Curzio Caravati (Kenosha, WI).
 
 ## Commands
 
@@ -10,15 +10,25 @@ npm run dev
 npm run build
 ```
 
-## Source material
+## Structure
 
-Content was scraped from these archived pages:
+| Route | Purpose |
+|-------|---------|
+| `/` | Homepage — brand, method teaser, In Vacanza, sponsors CTA |
+| `/method` | Teaching approach (must-read before scheduling) |
+| `/lessons` | Series index |
+| `/lessons/[series]` | Series + lesson list |
+| `/lessons/[series]/[number]` | Printable lesson HTML |
+| `/sponsors` | Sponsor thank-you page |
 
-- `/` — homepage
-- `/curzio.htm`, `/story.htm`, `/famous.htm` — name history
-- `/N/welcome.htm` — fresh produce
-- `/N/PotatoProject.htm` — Kenosha Potato Project
+## Content editing
 
-Images recovered: `lake-lugano.jpg`, `nblogo150.jpg`.
+- Site brand & contact: `src/data/site.ts`
+- Sponsors: `src/data/sponsors.ts` (logos go in `public/images/sponsors/` when available)
+- Lessons: `src/data/lessons.ts` — renumber by changing `number` and reordering the `lessons` array
 
-Deep archives (newsletter pages, potato catalog, recipes) were not migrated yet — the site structure is ready for a second pass.
+## Design
+
+Warm cream canvas, Italian flag green/red accents, Fraunces + Source Serif/Sans. Homepage is personal and conversational — portrait, text-to-book CTAs, practical facts, how-lessons-work, about Curzio.
+
+Rate placeholder lives in `src/data/site.ts` as `rate` (`$XX an hour` until set).

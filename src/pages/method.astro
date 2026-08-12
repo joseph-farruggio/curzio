@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BookingCta from '../components/BookingCta.astro';
+import SponsorCard from '../components/SponsorCard.astro';
+import { site, publicationNotice } from '../data/site';
+import { getGoldSponsors } from '../data/sponsors';
+
+const gold = getGoldSponsors();
+---
+
+<Layout
+  title="Teaching method"
+  description="Please read before you schedule a lesson with Curzio Caravati — how Parliamo Italiano lessons work."
+>
+  <PageHeader
+    label="Must read first"
+    title="Please read before you schedule a lesson"
+    lead={`I would love to add you to my list of satisfied students. Before you contact me for a trial lesson, please consider what you expect — and how we will work together.`}
+  />
+
+  <div class="site-wrap space-y-10 pb-16">
+    <article class="content-panel space-y-6 prose-curzio">
+      <p>
+        Perhaps you wish to take a few lessons to prepare for a trip to Italy (A1–A2), or your desire
+        is to become fluent (B1–C2). My teaching approach is the same.
+      </p>
+      <p>
+        <strong>My goal is to speak to you in Italian, as much as possible</strong>, limiting English
+        to a last resort. We focus on each lesson’s material, made available to you in advance from
+        my library, until we decide to take a different path. At that point I create custom-designed
+        lessons for you.
+      </p>
+    </article>
+
+    <section class="content-panel space-y-5">
+      <h2 class="font-display text-2xl font-semibold text-flag-green">How to prepare each lesson</h2>
+      <div class="prose-curzio">
+        <p>
+          Please print the material in two copies. On one copy you may make notes in English — then
+          turn that copy over and work only with the page without English notes.
+        </p>
+        <p>
+          Read the text out loud. Keep repeating each line until you are comfortable reading it. In
+          Italian we do not use the word “spelling”; we use <em>compitare</em>, and the command
+          <em>compita</em>. When I say: “compita la parola arrivederci!” — you go:{' '}
+          <strong>ar – ri – ve – der – ci</strong>. Repeat syllable by syllable, first slowly, then
+          faster, until you feel comfortable.
+        </p>
+        <p>
+          It is my job to confirm that you have it right — including the accent on the correct
+          syllable, which is not written: <strong>Ar – ri – ve – dér – ci</strong>. I also correct
+          diction: open or closed vowels. <em>Arrivedérci</em> is correct; <em>arrivedèrci</em> is
+          not. Perché (closed vowel), cioè (open vowel).
+        </p>
+        <p>
+          Once you have “digested” the lesson, write a few lines as homework. I review and correct
+          your homework — that is part of your lesson fee.
+        </p>
+        <p>
+          Eventually you should choose something that interests you to read — a magazine article or a
+          book. Your curiosity will keep us going. From zero Italian (A1) to B1 may take a year;
+          further improvement may take several years more.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-panel space-y-5">
+      <h2 class="font-display text-2xl font-semibold text-flag-green">Why I publish my own materials</h2>
+      <div class="prose-curzio">
+        <p>
+          My goal is to retain you as a student and keep you interested. I publish my own teaching
+          material because I have always been disappointed with existing textbooks — and I keep
+          republishing improved lessons in response to your feedback.
+        </p>
+        <p>
+          Local businesses sponsor the back page of many lessons so I can offer materials at no
+          charge. Please support our local businesses, and thank them for sponsoring{' '}
+          {site.brandNote}.
+        </p>
+      </div>
+      <a href="/lessons" class="btn-secondary">View lesson library →</a>
+    </section>
+
+    <section class="content-panel space-y-5">
+      <h2 class="font-display text-2xl font-semibold text-ink">Sharing &amp; credit</h2>
+      <div class="prose-curzio">
+        <p>
+          <strong>{publicationNotice.title}</strong> is the title of my publications.{' '}
+          {publicationNotice.shareRule}
+        </p>
+        <ul class="mt-4 list-disc space-y-2 pl-5">
+          {
+            publicationNotice.examples.map((ex) => (
+              <li>{ex}</li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="text-ink-soft">
+        Full series list:{' '}
+        <a href="/lessons" class="text-flag-green hover:text-flag-green-dark">Lessons</a>
+      </p>
+    </section>
+
+    {
+      gold.length > 0 && (
+        <section class="space-y-5">
+          <h2 class="font-display text-2xl font-semibold text-ink">
+            Gold Level sponsor of this page
+          </h2>
+          <div class="grid gap-5">
+            {gold.map((s) => (
+              <SponsorCard sponsor={s} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <BookingCta />
+  </div>
+</Layout>

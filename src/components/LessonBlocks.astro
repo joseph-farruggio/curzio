@@ -1,0 +1,137 @@
+---
+import type { LessonBlock } from '../data/lessons';
+
+interface Props {
+  blocks: LessonBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+<div class="lesson-blocks space-y-8">
+  {
+    blocks.map((block) => {
+      if (block.type === 'prose') {
+        return (
+          <div class="prose-curzio">
+            {block.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        );
+      }
+
+      if (block.type === 'heading') {
+        return (
+          <h2 class="font-display text-2xl font-semibold text-flag-green sm:text-3xl">
+            {block.text}
+          </h2>
+        );
+      }
+
+      if (block.type === 'note') {
+        return (
+          <aside class="rounded-md border-l-4 border-flag-green bg-flag-green-soft px-5 py-4 text-ink-soft">
+            <p>{block.text}</p>
+          </aside>
+        );
+      }
+
+      if (block.type === 'vocab') {
+        return (
+          <ul class="grid gap-2 sm:grid-cols-2">
+            {block.items.map((item) => (
+              <li class="rounded-md border border-ink/8 bg-cream px-4 py-2.5 text-ink-soft">
+                {item}
+              </li>
+            ))}
+          </ul>
+        );
+      }
+
+      if (block.type === 'columns') {
+        return (
+          <div class="overflow-x-auto">
+            <table class="lesson-table w-full min-w-[20rem] text-left">
+              <thead>
+                <tr>
+                  {block.headers.map((h) => (
+                    <th class="border-b border-gold/40 pb-2 pr-4 font-display text-lg font-semibold text-ink">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr>
+                    {row.map((cell) => (
+                      <td class="border-b border-gold/15 py-3 pr-4 align-top text-ink-soft">
+                        {cell || '—'}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+
+      if (block.type === 'verbs') {
+        return (
+          <section>
+            <h3 class="font-display text-xl font-semibold text-ink">{block.title}</h3>
+            <ul class="mt-4 space-y-3">
+              {block.entries.map((e) => (
+                <li class="flex flex-col gap-1 border-b border-gold/15 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <span class="font-semibold text-ink">{e.lemma}</span>
+                  <span class="font-display text-lg text-ink-soft">{e.forms}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      }
+
+      if (block.type === 'verbTable') {
+        return (
+          <section>
+            <h3 class="font-display text-xl font-semibold text-ink">{block.title}</h3>
+            <div class="mt-4 overflow-x-auto">
+              <table class="lesson-table w-full min-w-[20rem] text-left">
+                <thead>
+                  <tr>
+                    {block.headers.map((h) => (
+                      <th class="border-b border-gold/40 pb-2 pr-3 font-display text-base font-semibold text-ink">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, i) => (
+                        <td
+                          class:list={[
+                            'border-b border-gold/15 py-2.5 pr-3 text-ink-soft',
+                            i === 0 && 'font-semibold text-ink',
+                          ]}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      }
+
+      return null;
+    })
+  }
+</div>

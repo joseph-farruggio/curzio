@@ -1,0 +1,81 @@
+---
+interface Props {
+  /** large = header/hero brand mark */
+  size?: 'sm' | 'md' | 'lg' | 'hero';
+  /** show teacher line under wordmark */
+  showTagline?: boolean;
+  class?: string;
+}
+
+const { size = 'md', showTagline = false, class: className = '' } = Astro.props;
+
+const sizes = {
+  sm: {
+    flag: 'h-7 w-9',
+    word: 'text-xl',
+    tag: 'text-[0.6875rem]',
+    gap: 'gap-3',
+    tagPad: 'ml-[3.25rem]',
+  },
+  md: {
+    flag: 'h-[34px] w-[46px]',
+    word: 'text-[1.75rem]',
+    tag: 'text-[0.6875rem]',
+    gap: 'gap-4',
+    tagPad: 'ml-[62px]',
+  },
+  lg: {
+    flag: 'h-11 w-[3.6rem]',
+    word: 'text-3xl sm:text-4xl',
+    tag: 'text-sm',
+    gap: 'gap-4',
+    tagPad: 'ml-[4.5rem]',
+  },
+  hero: {
+    flag: 'h-14 w-[4.5rem] sm:h-16 sm:w-20',
+    word: 'text-4xl sm:text-5xl lg:text-6xl',
+    tag: 'text-base sm:text-lg',
+    gap: 'gap-4 sm:gap-5',
+    tagPad: 'ml-0 sm:ml-[5.5rem]',
+  },
+} as const;
+
+const s = sizes[size];
+---
+
+<span class:list={['logo inline-block', className]}>
+  <span class:list={['flex items-center', s.gap]}>
+    <span
+      class:list={[
+        'logo-flag relative shrink-0 overflow-hidden shadow-[inset_0_0_0_1px_rgba(26,36,32,0.12)]',
+        s.flag,
+      ]}
+      aria-hidden="true"
+    >
+      <span class="absolute inset-y-0 left-0 w-1/3 bg-flag-green"></span>
+      <span class="absolute inset-y-0 left-1/3 w-1/3 bg-white"></span>
+      <span class="absolute inset-y-0 right-0 w-1/3 bg-flag-red"></span>
+    </span>
+    <span
+      class:list={[
+        'logo-word block font-display font-semibold leading-none tracking-tight text-ink',
+        s.word,
+      ]}
+    >
+      Parliamo <span class="text-flag-green">Italiano?</span>
+    </span>
+  </span>
+  {
+    showTagline && (
+      <span
+        class:list={[
+          'mt-[3px] block font-ui font-semibold uppercase tracking-[0.2em] text-gold',
+          s.tag,
+          s.tagPad,
+        ]}
+      >
+        Curzio Caravati · Kenosha, Wisconsin
+      </span>
+    )
+  }
+</span>

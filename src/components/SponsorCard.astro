@@ -1,0 +1,80 @@
+---
+import type { Sponsor } from '../data/sponsors';
+
+interface Props {
+  sponsor: Sponsor;
+  compact?: boolean;
+}
+
+const { sponsor, compact = false } = Astro.props;
+---
+
+<article
+  class:list={[
+    'content-panel h-full',
+    sponsor.tier === 'gold' && 'border-flag-green/25 bg-flag-green-soft/40',
+  ]}
+>
+  <div class="flex flex-wrap items-start justify-between gap-2">
+    <p class="section-label">
+      {sponsor.tier === 'gold' ? 'Gold sponsor' : 'Sponsor'}
+    </p>
+    {
+      sponsor.pendingDetails && (
+        <span class="rounded-md border border-ink/10 px-2 py-0.5 font-ui text-xs uppercase tracking-wider text-ink-muted">
+          Details soon
+        </span>
+      )
+    }
+  </div>
+
+  {
+    sponsor.logo ? (
+      <img
+        src={sponsor.logo}
+        alt={`${sponsor.name} logo`}
+        class="no-print mt-4 max-h-16 w-auto object-contain"
+      />
+    ) : null
+  }
+
+  <h3 class="mt-3 font-display text-2xl font-semibold text-ink">{sponsor.name}</h3>
+
+  {
+    !compact && <p class="mt-3 text-ink-soft">{sponsor.blurb}</p>
+  }
+
+  {
+    sponsor.location && (
+      <p class="mt-3 text-sm text-ink-muted">{sponsor.location}</p>
+    )
+  }
+
+  {
+    sponsor.phones && sponsor.phones.length > 0 && (
+      <ul class="mt-3 space-y-1 text-ink-soft">
+        {sponsor.phones.map((p) => (
+          <li>
+            <span class="text-ink-muted">{p.label}:</span>{' '}
+            <a href={`tel:+1${p.number.replace(/\D/g, '')}`} class="text-flag-green hover:text-flag-green-dark">
+              {p.number}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    sponsor.url && (
+      <a
+        href={sponsor.url}
+        class="mt-5 inline-block font-ui font-semibold text-flag-green hover:text-flag-green-dark"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visit website →
+      </a>
+    )
+  }
+</article>

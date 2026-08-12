@@ -1,0 +1,12 @@
+---
+/** Client-side print trigger; hidden when printing via CSS class no-print */
+---
+
+<button type="button" class="btn-secondary no-print print-button" id="print-lesson">
+  Print this lesson
+</button>
+
+<script>
+  const btn = document.getElementById('print-lesson');
+  btn?.addEventListener('click', () => window.print());
+</script>

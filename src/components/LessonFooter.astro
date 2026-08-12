@@ -1,0 +1,50 @@
+---
+import { site, publicationNotice } from '../data/site';
+import type { Sponsor } from '../data/sponsors';
+
+interface Props {
+  sponsor?: Sponsor;
+}
+
+const { sponsor } = Astro.props;
+---
+
+<footer class="lesson-end-matter mt-12 space-y-8 border-t border-ink/8 pt-10">
+  <div class="prose-curzio text-sm">
+    <p>
+      <strong>{publicationNotice.title}</strong> is the title of my publications.{' '}
+      {publicationNotice.shareRule}
+    </p>
+  </div>
+
+  {
+    sponsor && (
+      <div class="rounded-md border border-ink/8 bg-canvas-warm p-6">
+        <p class="section-label mb-2">
+          {sponsor.tier === 'gold' ? 'Gold Level sponsored by' : 'Sponsored by'}
+        </p>
+        <p class="font-display text-2xl font-semibold text-ink">{sponsor.name}</p>
+        <p class="mt-2 text-ink-soft">{sponsor.blurb}</p>
+        {sponsor.url && (
+          <a
+            href={sponsor.url}
+            class="mt-3 inline-block font-ui font-semibold text-flag-green hover:text-flag-green-dark"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {sponsor.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+          </a>
+        )}
+        {sponsor.phones && (
+          <p class="mt-2 text-sm text-ink-muted">
+            {sponsor.phones.map((p) => `${p.label} (${p.number})`).join(' · ')}
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  <p class="text-sm text-ink-muted">
+    Please support our local businesses, and thank them for their sponsorship of {site.brandNote}.
+  </p>
+</footer>

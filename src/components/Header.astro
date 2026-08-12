@@ -1,38 +1,52 @@
 ---
-import { nav, site } from '../data/site';
+import { nav } from '../data/site';
+import Logo from './Logo.astro';
 
 const currentPath = Astro.url.pathname;
+const currentHash = Astro.url.hash;
 ---
 
-<header class="border-b border-gold/30 bg-parchment-dark/80">
-  <div class="site-wrap flex flex-col gap-5 py-6 sm:flex-row sm:items-end sm:justify-between">
-    <a href="/" class="group max-w-md">
-      <p class="font-display text-3xl font-semibold leading-none text-ink transition group-hover:text-terracotta sm:text-4xl">
-        {site.title}
-      </p>
-      <p class="mt-1.5 font-display text-lg italic text-ink-muted">{site.tagline}</p>
+<header class="site-header border-b border-ink/14 bg-cream">
+  <div
+    class="site-wrap flex flex-col gap-4 py-7 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-8 sm:gap-y-4"
+  >
+    <a href="/" class="group inline-block w-fit outline-offset-4">
+      <Logo size="md" showTagline class="transition group-hover:opacity-90" />
     </a>
 
-    <nav aria-label="Main" class="border-t border-gold/20 pt-4 sm:border-0 sm:pt-0">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+    <nav aria-label="Main">
+      <ul
+        class="flex flex-wrap items-baseline gap-x-7 gap-y-1 font-ui text-[0.9375rem]"
+      >
         {
           nav.map((item) => {
-            const isActive =
-              item.href === '/'
-                ? currentPath === '/'
-                : currentPath.startsWith(item.href);
+            const isHash = item.href.includes('#');
+            let isActive = false;
+
+            if (item.href === '/') {
+              isActive = currentPath === '/';
+            } else if (isHash) {
+              isActive = currentPath === '/' && currentHash === '#contact';
+            } else {
+              isActive =
+                currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+            }
+
+            const isContact = item.label === 'Contact';
 
             return (
               <li>
                 <a
                   href={item.href}
                   class:list={[
-                    'font-display text-lg transition',
+                    'inline-block border-b-2 pb-0.5 transition',
                     isActive
-                      ? 'font-semibold text-terracotta underline decoration-gold/60 underline-offset-4'
-                      : 'text-ink-soft hover:text-terracotta',
+                      ? 'border-flag-green text-ink'
+                      : isContact
+                        ? 'border-transparent text-flag-green hover:border-flag-green hover:text-flag-green-dark'
+                        : 'border-transparent text-ink-soft hover:border-ink/25 hover:text-ink',
                   ]}
-                  aria-current={isActive ? 'page' : undefined}
+                  aria-current={isActive && !isHash ? 'page' : undefined}
                 >
                   {item.label}
                 </a>

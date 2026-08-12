@@ -1,0 +1,67 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+---
+
+<aside
+  class:list={[
+    'booking-cta',
+    compact
+      ? 'rounded-md border border-flag-green/20 bg-flag-green-soft/50 p-6 sm:p-8'
+      : '',
+    className,
+  ]}
+>
+  {
+    compact ? (
+      <>
+        <p class="section-label mb-2">Per riservare una lezione</p>
+        <h2 class="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+          Text me to book a lesson
+        </h2>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href={site.phoneHref} class="btn-primary">
+            {site.phoneDisplay}
+          </a>
+          <a href={`mailto:${site.email}`} class="btn-secondary">
+            {site.email}
+          </a>
+        </div>
+      </>
+    ) : (
+      <div class="flex flex-col items-center gap-5 text-center">
+        <p class="font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-gold">
+          Per riservare una lezione
+        </p>
+        <h2 class="max-w-lg font-display text-[clamp(2.25rem,5.5vw,3rem)] font-medium leading-[1.05] tracking-tight text-ink">
+          Come and try one lesson
+        </h2>
+        <p class="max-w-md text-lg italic leading-snug text-ink-muted">
+          Send me a text and tell me what you'd like Italian for. The first lesson is on me, and
+          we'll figure out where to start together.
+        </p>
+        <a
+          href={site.phoneHref}
+          class="mt-2 inline-block border-b-2 border-flag-green/30 px-1 pb-2 font-display text-[clamp(2.25rem,7vw,3.25rem)] font-medium leading-tight tracking-tight text-flag-green transition hover:border-flag-green-dark hover:text-flag-green-dark"
+        >
+          {site.phoneDisplay}
+        </a>
+        <p class="font-ui text-base text-ink-muted">
+          Text me any evening or weekend ·{' '}
+          <a
+            href={`mailto:${site.email}`}
+            class="text-flag-green underline decoration-flag-green/35 underline-offset-2 hover:text-flag-green-dark hover:decoration-flag-green-dark"
+          >
+            {site.email}
+          </a>
+        </p>
+      </div>
+    )
+  }
+</aside>

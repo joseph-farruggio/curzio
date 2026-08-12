@@ -8,10 +8,15 @@ interface Props {
 const { label, title, lead } = Astro.props;
 ---
 
-<header class="site-wrap page-pad pb-8">
-  {label && <p class="section-label mb-3">{label}</p>}
-  <h1 class="max-w-2xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-    {title}
-  </h1>
-  {lead && <p class="mt-5 max-w-2xl text-lead text-ink-soft">{lead}</p>}
+<header class="border-b border-ink/8 bg-hero-wash">
+  <div class="site-wrap page-pad pb-10 sm:pb-12">
+    <div class="flag-rule mb-6" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    {label && <p class="section-label mb-3">{label}</p>}
+    <h1 class="max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
+      {title}
+    </h1>
+    {lead && <p class="mt-5 max-w-measure text-lead text-ink-soft">{lead}</p>}
+  </div>
 </header>

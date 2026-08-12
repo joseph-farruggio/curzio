@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SponsorCard from '../components/SponsorCard.astro';
+import { site } from '../data/site';
+import { getActiveSponsors } from '../data/sponsors';
+
+const list = getActiveSponsors();
+const gold = list.filter((s) => s.tier === 'gold');
+const standard = list.filter((s) => s.tier !== 'gold');
+---
+
+<Layout
+  title="Sponsors"
+  description={`Local businesses who sponsor ${site.brandNote} teaching materials.`}
+>
+  <PageHeader
+    label="Grazie"
+    title="Thank you to our sponsors"
+    lead="These local businesses sponsor lesson materials so students can print and study at no charge. Please support them — and remember to thank them."
+  />
+
+  <div class="site-wrap space-y-12 pb-16">
+    {
+      gold.length > 0 && (
+        <section>
+          <h2 class="mb-6 font-display text-2xl font-semibold text-ink">Gold Level</h2>
+          <div class="grid gap-5 md:grid-cols-1">
+            {gold.map((s) => (
+              <SponsorCard sponsor={s} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      standard.length > 0 && (
+        <section>
+          <h2 class="mb-6 font-display text-2xl font-semibold text-ink">Sponsors</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+            {standard.map((s) => (
+              <SponsorCard sponsor={s} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="text-center text-ink-muted">
+      Sponsors usually pay for the year; this page is updated when partners join. Interested in
+      sponsoring? Contact {site.teacher} at{' '}
+      <a href={`mailto:${site.email}`} class="text-flag-green hover:text-flag-green-dark">
+        {site.email}
+      </a>
+      .
+    </p>
+  </div>
+</Layout>

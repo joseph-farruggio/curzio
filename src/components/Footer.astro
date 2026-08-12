@@ -1,32 +1,53 @@
 ---
 import { site } from '../data/site';
+import Logo from './Logo.astro';
 ---
 
-<footer class="mt-auto border-t border-gold/30 bg-parchment-dark">
-  <div class="site-wrap py-10">
-    <div class="ornament mb-8" aria-hidden="true">
-      <span class="font-display text-2xl text-gold">✦</span>
-    </div>
-
-    <div class="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
-      <div class="space-y-2">
-        <p class="font-display text-2xl font-semibold text-ink">{site.title}</p>
-        <p class="text-ink-muted">{site.location}</p>
+<footer class="site-footer mt-auto border-t border-ink/14 bg-canvas-warm">
+  <div class="site-wrap py-10 sm:py-14">
+    <div class="grid gap-10 sm:grid-cols-[1.2fr_1fr] sm:items-start sm:gap-10">
+      <div>
+        <Logo size="md" />
+        <p class="mt-4 max-w-sm text-[1.0625rem] leading-snug text-ink-muted">
+          Personal Italian instruction in {site.location} — from first greetings to lasting fluency.
+        </p>
       </div>
 
-      <div class="text-left sm:text-right">
-        <p class="section-label mb-2">Write to me</p>
-        <a
-          href={`mailto:${site.email}`}
-          class="font-display text-xl text-lake transition hover:text-lake-light"
+      <div class="grid gap-7 justify-items-start">
+        <div>
+          <p class="mb-3.5 font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold">
+            Text to book a lesson
+          </p>
+          <a
+            href={site.phoneHref}
+            class="block font-display text-2xl font-medium tracking-tight text-flag-green transition hover:text-flag-green-dark"
+          >
+            {site.phoneDisplay}
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            class="mt-1.5 block text-[1.0625rem] text-ink-muted transition hover:text-ink"
+          >
+            {site.email}
+          </a>
+        </div>
+
+        <nav
+          aria-label="Footer"
+          class="flex flex-wrap gap-x-6 gap-y-2 font-ui text-[0.9375rem] text-ink-muted"
         >
-          {site.email}
-        </a>
+          <a href="/lessons" class="hover:text-flag-green">Lessons</a>
+          <a href="/method" class="hover:text-flag-green">Method</a>
+          <a href="/sponsors" class="hover:text-flag-green">Sponsors</a>
+          <a href="/#contact" class="hover:text-flag-green">Contact</a>
+        </nav>
       </div>
     </div>
 
-    <p class="mt-10 text-sm text-ink-muted">
-      © {new Date().getFullYear()} {site.title}. With gratitude for good food, good company, and a name worth knowing.
+    <p
+      class="mt-10 border-t border-ink/14 pt-7 font-ui text-sm text-gold sm:mt-14"
+    >
+      © {new Date().getFullYear()} {site.teacher} · {site.title}
     </p>
   </div>
 </footer>

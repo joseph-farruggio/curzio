@@ -1,113 +1,224 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import LinkCard from '../components/LinkCard.astro';
-import { linkGroups, site } from '../data/site';
+import BookingCta from '../components/BookingCta.astro';
+import { site } from '../data/site';
 ---
 
 <Layout>
-  <!-- Hero -->
-  <section class="border-b border-gold/25 bg-gradient-to-b from-parchment-dark/60 to-parchment">
-    <div class="site-wrap page-pad">
-      <p class="section-label mb-4">Benvenuti · Welcome</p>
+  <!-- Hero: brand signal lives in header; portrait anchors the first composition -->
+  <section class="border-b border-ink/14">
+    <div
+      class="site-wrap grid items-center gap-10 py-[clamp(3rem,7vw,6rem)] lg:grid-cols-2 lg:gap-[clamp(2.5rem,6vw,5rem)]"
+    >
+      <div class="flex flex-col items-start gap-7">
+        <p
+          class="font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-gold"
+        >
+          Private Italian lessons
+        </p>
+        <h1
+          class="max-w-xl font-display text-[clamp(2.75rem,6.5vw,4rem)] font-medium leading-[1.02] tracking-tight text-ink text-balance"
+        >
+          Let's learn Italian together
+        </h1>
+        <p
+          class="max-w-md font-body text-[1.3125rem] italic leading-snug text-ink-muted"
+        >
+          Friendly one-to-one lessons here in Kenosha, at my table or yours — or online, wherever
+          you are.
+        </p>
 
-      <div class="grid gap-10 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-14">
-        <div class="space-y-6">
-          <h1 class="font-display text-[2.75rem] font-semibold leading-[1.1] text-ink sm:text-6xl">
-            A few places I am proud to be connected with.
-          </h1>
-          <p class="max-w-xl text-lead text-ink-soft">
-            This is my corner of the internet — a simple page where friends, neighbors, and curious
-            visitors can find the work I care about: wellness, fresh food from the garden, community
-            on the lakefront, and the long story behind an Italian name.
-          </p>
-          <p class="max-w-xl text-body text-ink-muted">
-            I have spent decades in {site.location}, with roots that still pull toward {site.heritage}.
-            If something here catches your eye, follow the links below.
-          </p>
-        </div>
-
-        <figure class="lg:pt-2">
-          <div class="overflow-hidden rounded-sm border-4 border-white bg-white p-2 shadow-frame">
-            <img
-              src="/images/lake-lugano.jpg"
-              alt="Lake Lugano, Switzerland"
-              class="block w-full"
-              width="433"
-              height="153"
-            />
-          </div>
-          <figcaption class="mt-4 text-center font-display text-lg italic text-ink-muted">
-            Lake Lugano — a view toward home.
+        <div
+          class="flex w-full max-w-md flex-col items-start gap-4 border-t border-ink/14 pt-7"
+        >
+          <a
+            href={site.phoneHref}
+            class="inline-flex flex-wrap items-baseline gap-3 border border-flag-green bg-flag-green px-[1.625rem] py-[0.9375rem] font-ui font-semibold text-white transition hover:border-flag-green-dark hover:bg-flag-green-dark"
+          >
+            <span class="text-base">Send me a text</span>
+            <span class="text-[1.0625rem] tracking-wide">{site.phoneDisplay}</span>
+          </a>
+          <p class="text-[1.0625rem] leading-snug text-ink-muted">
+            A text is the surest way to reach me — evenings and weekends are fine. You can also
+            write to{' '}
             <a
-              href="https://www.montebre.ch/"
-              class="mt-1 block text-terracotta transition hover:text-terracotta-dark"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${site.email}`}
+              class="text-flag-green underline decoration-flag-green/35 underline-offset-2 hover:text-flag-green-dark hover:decoration-flag-green-dark"
             >
-              Monte Bre
+              {site.email}
             </a>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Link groups -->
-  {
-    linkGroups.map((group, index) => (
-      <section
-        class:list={[
-          'site-wrap page-pad',
-          index > 0 && 'border-t border-gold/20',
-          index % 2 === 1 && 'bg-parchment-dark/40',
-        ]}
-        aria-labelledby={`group-${group.id}`}
-      >
-        <div class="mb-8 max-w-xl">
-          <p class="section-label">{group.subtitle}</p>
-          <h2 id={`group-${group.id}`} class="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
-            {group.title}
-          </h2>
-        </div>
-
-        <ul class="grid gap-5">
-          {group.links.map((link) => (
-            <li>
-              <LinkCard link={link} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
-
-  <!-- Heritage aside -->
-  <section class="border-t border-gold/25 bg-wine text-parchment">
-    <div class="site-wrap page-pad">
-      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div class="space-y-4">
-          <p class="font-display text-sm uppercase tracking-[0.28em] text-gold-light">Heritage</p>
-          <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">
-            The name Curzio
-          </h2>
-          <p class="max-w-lg text-lg leading-relaxed text-parchment/90">
-            From the Latin <em>Curtius</em> to Italian <em>Curzio</em>, German <em>Kurt</em>, and
-            English <em>Curt</em> — a name carried through centuries of European history.
+            .
           </p>
         </div>
-        <a href="/history" class="btn-secondary border-parchment/40 text-parchment hover:border-parchment hover:bg-parchment/10">
-          Read the story
-          <span aria-hidden="true">→</span>
+      </div>
+
+      <figure class="m-0">
+        <img
+          src="/images/curzio.png"
+          alt="Curzio Caravati"
+          width="1254"
+          height="1254"
+          class="block aspect-square w-full rounded-2xl bg-canvas-warm object-cover"
+          fetchpriority="high"
+        />
+        <figcaption
+          class="mt-[1.125rem] border-t border-ink/14 pt-4 text-base italic leading-snug text-ink-muted"
+        >
+          Curzio Caravati, teaching Italian in Kenosha.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Practical facts -->
+  <section class="border-b border-ink/14 bg-canvas">
+    <div class="site-wrap">
+      <dl
+        class="m-0 grid gap-7 py-[clamp(2rem,4vw,2.75rem)] sm:grid-cols-3 sm:gap-[clamp(1.75rem,4vw,3rem)]"
+      >
+        <div>
+          <dt
+            class="font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold"
+          >
+            Where
+          </dt>
+          <dd class="mt-3 text-[1.0625rem] leading-snug text-ink">
+            In person in Kenosha — my table, your kitchen, or a quiet corner of the library. Online
+            if you prefer.
+          </dd>
+        </div>
+        <div>
+          <dt
+            class="font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold"
+          >
+            How long
+          </dt>
+          <dd class="mt-3 text-[1.0625rem] leading-snug text-ink">
+            One hour, once a week, at a time that suits you.
+          </dd>
+        </div>
+        <div>
+          <dt
+            class="font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold"
+          >
+            How much
+          </dt>
+          <dd class="mt-3 text-[1.0625rem] leading-snug text-ink">
+            {site.rate}, and the first lesson is on me — we both find out if it suits.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- How lessons work -->
+  <section id="lessons-how" class="border-b border-ink/14">
+    <div class="site-wrap py-[clamp(3rem,6vw,5rem)]">
+      <div class="max-w-xl border-b border-ink/14 pb-[clamp(2rem,4vw,3rem)]">
+        <h2
+          class="mb-4 font-display text-[clamp(2rem,4.5vw,2.625rem)] font-medium leading-[1.08] tracking-tight text-ink"
+        >
+          How Lessons Work
+        </h2>
+        <p class="text-lead text-ink-soft">
+          Each lesson is built around a topic — the airport, the market, your family — but
+          conversation comes first. All ages, all levels, absolute beginners very welcome.
+        </p>
+      </div>
+
+      <ol
+        class="m-0 mt-[clamp(2.5rem,4vw,3.5rem)] grid list-none gap-[clamp(2rem,4vw,3.5rem)] p-0 sm:grid-cols-3"
+      >
+        <li>
+          <span
+            class="block font-display text-lg font-medium tracking-wide text-gold"
+          >
+            One
+          </span>
+          <h3 class="mt-1.5 mb-2.5 font-display text-[1.375rem] font-medium tracking-tight text-ink">
+            We sit down and talk
+          </h3>
+          <p class="m-0 text-[1.0625rem] leading-snug text-ink-soft">
+            Mostly conversation, at whatever pace suits you. I'll do the worrying about grammar.
+          </p>
+        </li>
+        <li>
+          <span
+            class="block font-display text-lg font-medium tracking-wide text-gold"
+          >
+            Two
+          </span>
+          <h3 class="mt-1.5 mb-2.5 font-display text-[1.375rem] font-medium tracking-tight text-ink">
+            I bring the material
+          </h3>
+          <p class="m-0 text-[1.0625rem] leading-snug text-ink-soft">
+            Lessons I wrote myself, on the topic we've chosen. Yours to keep and print.
+          </p>
+        </li>
+        <li>
+          <span
+            class="block font-display text-lg font-medium tracking-wide text-gold"
+          >
+            Three
+          </span>
+          <h3 class="mt-1.5 mb-2.5 font-display text-[1.375rem] font-medium tracking-tight text-ink">
+            A few lines before next time
+          </h3>
+          <p class="m-0 text-[1.0625rem] leading-snug text-ink-soft">
+            I correct them gently — mistakes are how it works.
+          </p>
+        </li>
+      </ol>
+
+      <p class="mt-[clamp(2rem,4vw,3rem)]">
+        <a
+          href="/method"
+          class="font-ui text-[0.9375rem] font-semibold text-flag-green underline decoration-flag-green/35 underline-offset-2 hover:text-flag-green-dark hover:decoration-flag-green-dark"
+        >
+          More about how I teach
         </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- About Curzio -->
+  <section class="border-b border-ink/14 bg-canvas">
+    <div
+      class="site-wrap grid gap-8 py-[clamp(3rem,6vw,5rem)] lg:grid-cols-2 lg:gap-[clamp(2rem,5vw,4rem)]"
+    >
+      <div>
+        <p
+          class="mb-5 font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold"
+        >
+          A little about me
+        </p>
+        <blockquote class="m-0">
+          <p
+            class="font-display text-[clamp(1.5rem,3vw,1.875rem)] font-normal italic leading-snug tracking-tight text-flag-green text-pretty"
+          >
+            “You will speak Italian in your very first hour with me — and you can improve a little
+            each week.”
+          </p>
+        </blockquote>
+      </div>
+      <div class="flex flex-col gap-5 text-[1.1875rem] leading-snug text-ink-soft">
+        <p class="m-0">
+          I have taught Italian here in Kenosha for many years — to travelers who want to order a
+          coffee properly in Rome, and to students who stay with me long enough to read novels.
+        </p>
+        <p class="m-0">
+          I write my own lessons, because I was never quite happy with the textbooks. Local
+          businesses sponsor the back page, so the material costs you nothing to print.
+        </p>
+        <p class="m-0">Bring your curiosity; I'll bring the Italian.</p>
+        <p class="mt-3 font-display text-xl italic text-gold">— Curzio</p>
       </div>
     </div>
   </section>
 
-  <!-- Contact strip -->
-  <section class="site-wrap page-pad text-center">
-    <p class="font-display text-2xl text-ink">Questions, or want to say hello?</p>
-    <a href={`mailto:${site.email}`} class="btn-primary mt-6">
-      {site.email}
-    </a>
+  <section id="contact" class="scroll-mt-8">
+    <div class="site-wrap py-[clamp(3.5rem,7vw,6rem)]">
+      <BookingCta />
+    </div>
   </section>
 </Layout>
