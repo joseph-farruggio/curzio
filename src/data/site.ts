@@ -3,7 +3,7 @@ export const site = {
   teacher: 'Curzio Caravati',
   tagline: 'Curzio Caravati · Kenosha, Wisconsin',
   description:
-    'Private Italian lessons with Curzio Caravati in Kenosha. One-to-one at my table, yours, or online — friendly lessons for travelers and lasting fluency.',
+    'Private Italian lessons with Curzio Caravati in Kenosha. One-to-one at Pacetti\'s Maestro of Music or online — friendly lessons for travelers and lasting fluency.',
   email: 'curzio.caravati@gmail.com',
   phone: '262-308-2669',
   /** Prefer SMS — design CTA is “Send me a text” */
@@ -12,8 +12,15 @@ export const site = {
   facebookNote: 'Facebook private message',
   location: 'Kenosha, Wisconsin',
   brandNote: 'Parliamo Italiano Kenosha',
-  /** Placeholder until Curzio sets a published rate */
-  rate: '$XX an hour',
+  heroSubhead:
+    "Friendly one-to-one lessons here in Kenosha, at Pacetti's Maestro of Music — or online, wherever you are.",
+  locationDetail:
+    "Pacetti's Maestro of Music — 2nd floor classroom — 5905 6th Avenue A — Downtown Kenosha, WI, or online",
+  rate: '$50 an hour',
+  pairRate: '$75 for two (second person 50% off)',
+  pairRateNote:
+    'Ideally, I would love to tutor two people — two best friends, wife with her significant one.',
+  trialLesson: '30 minutes for $30',
 } as const;
 
 export const nav = [

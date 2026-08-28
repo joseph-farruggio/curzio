@@ -1,4 +1,4 @@
-export type SponsorTier = 'gold' | 'standard';
+export type SponsorTier = 'gold' | 'standard' | 'bronze';
 
 export type Sponsor = {
   id: string;
@@ -41,11 +41,19 @@ export const sponsors: Sponsor[] = [
   {
     id: 'lamacchia',
     name: 'LaMacchia Travel',
-    blurb: 'Local travel partner supporting free teaching materials for students.',
-    tier: 'standard',
-    location: 'Kenosha area',
+    blurb:
+      "LaMacchia Travel and Italy go hand in hand—it's a relationship built on heritage, passion, and more than 95 years of unforgettable travel experiences.",
+    tier: 'gold',
+    url: 'https://lamacchiatravel.com',
     active: true,
-    pendingDetails: true,
+  },
+  {
+    id: 'sallese',
+    name: 'Sallese & Co',
+    blurb: 'Health, beauty and wellness. Community over competition.',
+    tier: 'bronze',
+    url: 'https://salleseandco.glossgenius.com',
+    active: true,
   },
   {
     id: 'giuseppe',

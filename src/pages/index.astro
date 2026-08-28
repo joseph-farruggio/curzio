@@ -24,8 +24,7 @@ import { site } from '../data/site';
         <p
           class="max-w-md font-body text-[1.3125rem] italic leading-snug text-ink-muted"
         >
-          Friendly one-to-one lessons here in Kenosha, at my table or yours — or online, wherever
-          you are.
+          {site.heroSubhead}
         </p>
 
         <div
@@ -83,8 +82,7 @@ import { site } from '../data/site';
             Where
           </dt>
           <dd class="mt-3 text-[1.0625rem] leading-snug text-ink">
-            In person in Kenosha — my table, your kitchen, or a quiet corner of the library. Online
-            if you prefer.
+            {site.locationDetail}
           </dd>
         </div>
         <div>
@@ -103,8 +101,11 @@ import { site } from '../data/site';
           >
             How much
           </dt>
-          <dd class="mt-3 text-[1.0625rem] leading-snug text-ink">
-            {site.rate}, and the first lesson is on me — we both find out if it suits.
+          <dd class="mt-3 space-y-2 text-[1.0625rem] leading-snug text-ink">
+            <p class="m-0">{site.pairRateNote}</p>
+            <p class="m-0">
+              {site.rate}, second person at 50% off — {site.pairRate}.
+            </p>
           </dd>
         </div>
       </dl>
