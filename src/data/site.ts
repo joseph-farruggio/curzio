@@ -20,7 +20,7 @@ export const site = {
   pairRate: '$75 for two (second person 50% off)',
   pairRateNote:
     'Ideally, I would love to tutor two people — two best friends, wife with her significant one.',
-  trialLesson: '30 minutes for $30',
+  trialLesson: 'First class $30 for 30 minutes',
 } as const;
 
 export const nav = [
