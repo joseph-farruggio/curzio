@@ -11,7 +11,13 @@ export type Lesson = {
   number: number;
   title: string;
   sponsorId?: string;
-  blocks: LessonBlock[];
+  /** Per-lesson CEFR / Curzio level, when it differs from the series label. */
+  levelLabel?: string;
+  /** Short lead shown on the lesson page. */
+  summary?: string;
+  /** Public path to the printable PDF, when the lesson is published as a PDF. */
+  pdf?: string;
+  blocks?: LessonBlock[];
 };
 
 export type LessonSeries = {
@@ -32,7 +38,7 @@ export const seriesList: LessonSeries[] = [
     shortTitle: 'In Vacanza',
     levelLabel: 'Livello facile · Easy Level',
     description:
-      'Phrases and vocabulary to prepare for a trip to Italy — greetings, bags, airports, and what comes next after you land.',
+      'Phrases and vocabulary for a trip to Italy — greetings, bags, airports, a first night in Rome, then a camper journey through Abruzzo.',
     sortOrder: 1,
     status: 'published',
     lessons: [
@@ -245,6 +251,96 @@ export const seriesList: LessonSeries[] = [
           },
         ],
       },
+      {
+        number: 4,
+        title: 'Il primo pranzo',
+        sponsorId: 'sallese',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Missed connection in Rome: find a room, get into the city, and sit down for a first meal.',
+        pdf: '/lessons/A1-Vacanza_4.pdf',
+      },
+      {
+        number: 5,
+        title: 'Cerchiamo una stanza per una notte',
+        sponsorId: 'chiappetta',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Look for an inexpensive room in central Rome for one night before the flight to Sardinia.',
+        pdf: '/lessons/A1-Vacanza_5.pdf',
+      },
+      {
+        number: 6,
+        title: 'Cerchiamo un ristorante',
+        sponsorId: 'zarletti',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'You have a room in Rome and you are hungry: choose a restaurant, order, and ask for the bill.',
+        pdf: '/lessons/A1-Vacanza_6.pdf',
+      },
+      {
+        number: 7,
+        title: 'Dopo cena',
+        sponsorId: 'zarletti',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'After dinner, walk the center, look for shops, and find your way back to the hotel.',
+        pdf: '/lessons/A1-Vacanza_7.pdf',
+      },
+      {
+        number: 8,
+        title: 'Cambiamo idea',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Change of plan: rent a camper in Rome instead of flying on to Sardinia.',
+        pdf: '/lessons/A1-Vacanza_8.pdf',
+      },
+      {
+        number: 9,
+        title: 'In autostrada',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Leave Rome on the A24/A25 toward Abruzzo, with road signs, Telepass, and a stop for cappuccino.',
+        pdf: '/lessons/A1-Vacanza_9.pdf',
+      },
+      {
+        number: 10,
+        title: 'Una passeggiata in montagna',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'A mountain walk from the Volpe Rossa camper area up to Castel Mancino above Pescasseroli.',
+        pdf: '/lessons/A1-Vacanza_10.pdf',
+      },
+      {
+        number: 11,
+        title: 'La contrada di Rizzacorno',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Drive to visit Nunzia in the contrada of Rizzacorno, a hamlet of Lanciano.',
+        pdf: '/lessons/A1-Vacanza_11.pdf',
+      },
+      {
+        number: 12,
+        title: 'Aperitivo da Nunzia',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Arrive at Nunzia’s house for an aperitivo before lunch. Also listed under Al ristorante.',
+        pdf: '/lessons/A1-Vacanza_12.pdf',
+      },
+      {
+        number: 13,
+        title: 'A pranzo con Nunzia',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Lunch at Nando’s trattoria: reserve a table, order, and toast the meal. Also listed under Al ristorante.',
+        pdf: '/lessons/A1-Vacanza_13.pdf',
+      },
     ],
   },
   {
@@ -260,22 +356,69 @@ export const seriesList: LessonSeries[] = [
   {
     id: 'per-cantare',
     title: 'Parliamo Italiano per cantare o per pregare',
-    shortTitle: 'Per cantare o pregare',
-    levelLabel: 'Various levels',
-    description: 'Through song and prayer — coming soon.',
+    shortTitle: 'Per pregare',
+    levelLabel: 'A1–B1 · Various levels',
+    description:
+      'Italian through prayer — the Sign of the Cross and the Our Father. Lessons 1 and 2 are A1; lesson 3 is B1.',
     sortOrder: 3,
-    status: 'coming',
-    lessons: [],
+    status: 'published',
+    lessons: [
+      {
+        number: 1,
+        title: 'Il segno della croce',
+        sponsorId: 'giuseppe',
+        levelLabel: 'A1 · Livello facile',
+        summary: 'Begin prayer with the Sign of the Cross, then learn the family and prayer vocabulary around it.',
+        pdf: '/lessons/A1-Segno_della_Croce.pdf',
+      },
+      {
+        number: 2,
+        title: 'Padre Nostro',
+        sponsorId: 'giuseppe',
+        levelLabel: 'A1 · Livello facile',
+        summary: 'Learn the most common Our Father without changes, with vocabulary and imperative verbs.',
+        pdf: '/lessons/A1-PadreNostro_1.pdf',
+      },
+      {
+        number: 3,
+        title: 'Padre Nostro — versioni alternative',
+        sponsorId: 'giuseppe',
+        levelLabel: 'B1 · Livello medio',
+        summary:
+          'Compare alternate wordings of the Our Father and talk about whether a prayer must always be recited the same way.',
+        pdf: '/lessons/B1-PadreNostro_2.pdf',
+      },
+    ],
   },
   {
     id: 'in-cucina',
     title: 'Parliamo Italiano in cucina o al ristorante',
-    shortTitle: 'In cucina / al ristorante',
-    levelLabel: 'Easy to medium',
-    description: 'Kitchen and restaurant Italian — coming soon.',
+    shortTitle: 'Al ristorante',
+    levelLabel: 'A1 · Livello facile',
+    description:
+      'Restaurant Italian — aperitivo at a friend’s house, then lunch at a trattoria. These are the same PDFs as In Vacanza lessons 12 and 13.',
     sortOrder: 4,
-    status: 'coming',
-    lessons: [],
+    status: 'published',
+    lessons: [
+      {
+        number: 1,
+        title: 'Aperitivo da Nunzia',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Arrive for an aperitivo before lunch. Same lesson as In Vacanza 12.',
+        pdf: '/lessons/A1-Vacanza_12.pdf',
+      },
+      {
+        number: 2,
+        title: 'A pranzo con Nunzia',
+        sponsorId: 'lamacchia',
+        levelLabel: 'A1 · Livello facile',
+        summary:
+          'Order lunch at the trattoria and share the meal. Same lesson as In Vacanza 13.',
+        pdf: '/lessons/A1-Vacanza_13.pdf',
+      },
+    ],
   },
   {
     id: 'per-lavoro',

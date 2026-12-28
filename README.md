@@ -26,6 +26,7 @@ npm run build
 - Site brand & contact: `src/data/site.ts`
 - Sponsors: `src/data/sponsors.ts` (logos go in `public/images/sponsors/` when available)
 - Lessons: `src/data/lessons.ts` — renumber by changing `number` and reordering the `lessons` array
+- Lesson PDFs: `public/lessons/` — set `pdf` on a lesson to `/lessons/<filename>.pdf`
 
 ## Design
 

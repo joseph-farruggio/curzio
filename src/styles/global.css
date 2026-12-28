@@ -159,6 +159,11 @@
     page-break-inside: avoid;
   }
 
+  .lesson-pdf iframe {
+    height: 90vh;
+    border: 0;
+  }
+
   main {
     display: block !important;
   }
