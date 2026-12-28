@@ -813,7 +813,7 @@ export const seriesList: LessonSeries[] = [
           {
             type: 'dialogue',
             turns: [
-              { speaker: 'Marco', text: 'entra per primo: Buongiorno Nando. Abbiamo riservato un tavolo per 3, a nome Marco, per la una.' },
+              { speaker: 'Marco entra per primo', text: 'Buongiorno Nando. Abbiamo riservato un tavolo per 3, a nome Marco, per la una.' },
               { speaker: 'Nando', text: 'Certo. Ecco il vostro tavolo. Prego, accomodatevi! Vi porto un aperitivo per cominciare?' },
               { speaker: 'Nunzia', text: 'No, grazie. L’abbiamo già bevuto a casa.' },
               { speaker: 'Marco', text: 'Nunzia ci ha detto che le Sue lasagne sono “la fine del mondo!” Vero?' },
@@ -1210,7 +1210,7 @@ export const seriesList: LessonSeries[] = [
           {
             type: 'dialogue',
             turns: [
-              { speaker: 'Marco', text: 'entra per primo: Buongiorno Nando. Abbiamo riservato un tavolo per 3, a nome Marco, per la una.' },
+              { speaker: 'Marco entra per primo', text: 'Buongiorno Nando. Abbiamo riservato un tavolo per 3, a nome Marco, per la una.' },
               { speaker: 'Nando', text: 'Certo. Ecco il vostro tavolo. Prego, accomodatevi! Vi porto un aperitivo per cominciare?' },
               { speaker: 'Nunzia', text: 'No, grazie. L’abbiamo già bevuto a casa.' },
               { speaker: 'Marco', text: 'Nunzia ci ha detto che le Sue lasagne sono “la fine del mondo!” Vero?' },
