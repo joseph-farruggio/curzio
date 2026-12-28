@@ -5,7 +5,9 @@ export type LessonBlock =
   | { type: 'vocab'; items: string[] }
   | { type: 'columns'; headers: string[]; rows: string[][] }
   | { type: 'verbs'; title: string; entries: { lemma: string; forms: string }[] }
-  | { type: 'verbTable'; title: string; headers: string[]; rows: string[][] };
+  | { type: 'verbTable'; title: string; headers: string[]; rows: string[][] }
+  | { type: 'verse'; lines: string[] }
+  | { type: 'dialogue'; turns: { speaker: string; text: string }[] };
 
 export type Lesson = {
   number: number;
@@ -13,11 +15,7 @@ export type Lesson = {
   sponsorId?: string;
   /** Per-lesson CEFR / Curzio level, when it differs from the series label. */
   levelLabel?: string;
-  /** Short lead shown on the lesson page. */
-  summary?: string;
-  /** Public path to the printable PDF, when the lesson is published as a PDF. */
-  pdf?: string;
-  blocks?: LessonBlock[];
+  blocks: LessonBlock[];
 };
 
 export type LessonSeries = {
@@ -255,91 +253,614 @@ export const seriesList: LessonSeries[] = [
         number: 4,
         title: 'Il primo pranzo',
         sponsorId: 'sallese',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Missed connection in Rome: find a room, get into the city, and sit down for a first meal.',
-        pdf: '/lessons/A1-Vacanza_4.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua quarta lezione di italiano prima di andare in vacanza. Ancora sei all’aeroporto e devi decidere se restare “in zona” o prendere un mezzo per andare in centro.',
+              'O prima vuoi andare a prendere la camera? Sì, perché pernottiamo a Roma. Abbiamo perso il volo per la Sardegna. A causa del ritardo perdiamo la coincidenza – il volo di coincidenza parte un paio d’ore dopo l’arrivo del volo dall’America. E tutti i voli per la Sardegna oggi sono pieni.',
+              'Cerchiamo un albergo vicino all’aeroporto, o una pensioncina in centro?',
+              'Andiamo in centro e cerchiamo una pensioncina a buon mercato.',
+              'Lasciamo i bagagli in camera e poi mangiamo? Prima ci vestiamo per camminare in città?',
+              'L’idea è di mangiare un boccone, fare una passeggiata, ambientarsi. Troviamo un ristorante o compriamo uno spuntino in un negozio di alimentari, poi ci sediamo in un parco?',
+              'Troviamo una panchina libera, o ci sediamo su una panchina già occupata? Scusi, permette che mi siedo con Lei?',
+              'Questa sedia è libera? Questo tavolo è libero?',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'In zona aeroporto',
+              'in centro',
+              'l’autobus',
+              'il treno',
+              'La periferia',
+              'il centro città',
+              'l’albergo',
+              'la pensioncina',
+              'Il tavolo',
+              'la sedia',
+              'la panchina',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Verbi riflessivi: (-) il verbo non è incluso nel libro “501 ITA Verbs”.',
+          },
+          {
+            type: 'verbTable',
+            title: 'Verbi riflessivi',
+            headers: ['', 'io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'],
+            rows: [
+              ['Ambientarsi (-)', 'mi ambiento', 'ti ambienti', 'si ambienta', 'ci ambientiamo', 'vi ambientate', 'si ambientano'],
+              ['Sedersi (-)', 'mi siedo', 'ti siedi', 'si siede', 'ci sediamo', 'vi sedete', 'si siedono'],
+              ['Vestirsi (492)', 'mi vesto', 'ti vesti', 'si veste', 'ci vestiamo', 'vi vestite', 'si vestono'],
+            ],
+          },
+        ],
       },
       {
         number: 5,
         title: 'Cerchiamo una stanza per una notte',
         sponsorId: 'chiappetta',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Look for an inexpensive room in central Rome for one night before the flight to Sardinia.',
-        pdf: '/lessons/A1-Vacanza_5.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua quinta lezione di italiano prima di andare in vacanza. Ancora sei all’aeroporto, ma decidi di andare in centro a Roma a cercare una pensioncina con una camera a buon mercato, per una sola notte. Domani prendi il volo per la Sardegna.',
+              'Cosa stai facendo? – Sto leggendo. Cosa stai leggendo? – Sto studiando un opuscolo.',
+              'Di che cosa si tratta? È un opuscolo degli alberghi in centro a Roma. Si può anche fare una ricerca con Google: “camere economiche o affittacamere a gestione familiare”.',
+              'Ha una camera libera per due persone, per una notte?',
+              'Possiamo vedere la camera? Ha due letti singoli o uno matrimoniale?',
+              'La camera ha l’aria condizionata? Quanto costa questa camera? Mi fa uno sconto?',
+              'Va bene, la prendo.',
+              'Mi consiglia un ristorante o una trattoria, qui vicino?',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'L’opuscolo',
+              'pensione a buon mercato',
+              'strutture economiche',
+              'affittacamere',
+              'il letto singolo',
+              'il letto matrimoniale',
+            ],
+          },
+          {
+            type: 'verbTable',
+            title: 'Verbi coniugati al gerundio: stare + gerundio',
+            headers: ['', 'io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'],
+            rows: [
+              ['Stare', 'sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'],
+              ['Mangiare', 'sto mangiando', 'stai mangiando', 'sta mangiando', 'stiamo mangiando', 'state mangiando', 'stanno mangiando'],
+            ],
+          },
+        ],
       },
       {
         number: 6,
         title: 'Cerchiamo un ristorante',
         sponsorId: 'zarletti',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'You have a room in Rome and you are hungry: choose a restaurant, order, and ask for the bill.',
-        pdf: '/lessons/A1-Vacanza_6.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua sesta lezione di italiano prima di andare in vacanza. Ora sei in centro a Roma, hai trovato una stanza per passare la notte, e hai fame: cerchi un ristorante o una trattoria.',
+              'Il ristorante può essere specializzato – carne o pesce alla griglia, o avere un menu vegetariano.',
+              'Che cucina preferisci? Cucina tradizionale, regionale romana o una pizzeria?',
+              'Quando entri nel ristorante, chiedi un tavolo: per 2, per 4, o dici, sono solo / sono sola.',
+              'In estate, forse cerchi un tavolo fuori, all’esterno? O meglio dentro, all’interno?',
+              'Al cameriere o alla cameriera chiedi di vedere il menu. O chiedi, cosa mi consiglia?',
+              'Lo Chef consiglia un piatto speciale oggi?',
+              'Prima ordiniamo un antipasto, poi un primo e un secondo? Il primo può essere una pasta o un risotto. Il secondo è carne o pesce. Si finisce con il dolce.',
+              'Per pagare: per favore, mi porta il conto. Pago con carta di credito.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Il menu',
+              'il menu del vino',
+              'la cucina tradizionale',
+              'la cucina regionale',
+              'un tavolo dentro',
+              'un tavolo fuori',
+            ],
+          },
+          {
+            type: 'verbTable',
+            title: 'Verbi',
+            headers: ['', 'io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'],
+            rows: [
+              ['Scegliere (406)', 'scelgo', 'scegli', 'sceglie', 'scegliamo', 'scegliete', 'scelgono'],
+              ['Preferire (333)', 'preferisco', 'preferisci', 'preferisce', 'preferiamo', 'preferite', 'preferiscono'],
+            ],
+          },
+        ],
       },
       {
         number: 7,
         title: 'Dopo cena',
         sponsorId: 'zarletti',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'After dinner, walk the center, look for shops, and find your way back to the hotel.',
-        pdf: '/lessons/A1-Vacanza_7.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua settima lezione di italiano prima di andare in vacanza. Ora sei in centro a Roma, e dopo cena ancora è presto, perciò decidi di andare a fare una passeggiata in centro.',
+              'Che ore sono? Sono le sei e forse molti negozi ancora sono aperti. Chiediamo consiglio.',
+              'Ci sono negozi qui vicino? C’è un negozio di pelletteria? Mi diverto a fare acquisti.',
+              'Non un negozio di scarpe, ma c’è una calzoleria? Altri negozi – una macelleria, una salumeria?',
+              'Torniamo all’albergo. Ma ci siamo persi?',
+              'Prendiamo un tassì? Scusi, il tassì è libero? Mi porta in albergo? Ho l’indirizzo.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'I possessivi',
+          },
+          {
+            type: 'columns',
+            headers: ['maschile singolare', 'femminile singolare', 'maschile plurale', 'femminile plurale'],
+            rows: [
+              ['Il mio', 'la mia', 'i miei', 'le mie'],
+              ['Tuo padre', 'tua madre', 'i tuoi fratelli', 'le tue sorelle'],
+              ['Il suo libro', 'la sua sedia', 'i suoi libri', 'le sue sedie'],
+              ['Il nostro', 'la nostra', 'i nostri', 'le nostre'],
+              ['Vostro padre', 'vostra madre', 'i vostri fratelli', 'le vostre sorelle'],
+              ['Il loro libro', 'la loro sedia', 'i loro libri', 'le loro sedie'],
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'La boutique',
+              'la sartoria',
+              'la farmacia',
+              'la profumeria',
+              'il grande magazzino',
+              'la gioielleria',
+              'la libreria',
+              'la biblioteca',
+            ],
+          },
+          {
+            type: 'verbTable',
+            title: 'Verbi',
+            headers: ['', 'io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'],
+            rows: [
+              ['Chiedere (79)', 'chiedo', 'chiedi', 'chiede', 'chiediamo', 'chiedete', 'chiedono'],
+              ['Divertirsi (151)', 'mi diverto', 'ti diverti', 'si diverte', 'ci divertiamo', 'vi divertite', 'si divertono'],
+            ],
+          },
+        ],
       },
       {
         number: 8,
         title: 'Cambiamo idea',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Change of plan: rent a camper in Rome instead of flying on to Sardinia.',
-        pdf: '/lessons/A1-Vacanza_8.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua ottava lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere a Roma. La prima idea era di andare in Sardegna, ma abbiamo perso la coincidenza e abbiamo passato una notte a Roma. Il giorno dopo, invece di prendere il volo per la Sardegna, cambiamo idea! Noleggiamo un camper, un veicolo con spazio abitativo (letto, bagno e cucinetta) e gavone.',
+              'In bassa stagione è possibile trovare diversi camper da vedere, prima di impegnarsi per il noleggio.',
+              'Naturalmente devi avere una patente di guida, e devi acquistare una polizza di assicurazione.',
+              'Andiamo dunque all’agenzia di noleggio.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Cerchiamo un camper piccolo, per due settimane. Per favore, mi fa vedere cosa ha disponibile?',
+              'Il veicolo è dotato di servizio WiFi? Abbiamo Google Maps sul cellulare per la navigazione stradale. Questo veicolo è dotato di Telepass per utilizzare le Autostrade?',
+              'Che carburante è necessario per questo veicolo? Benzina o gasolio (diesel)?',
+              'La cucinetta ha tutto quello che ci serve? Pentole, piatti e posate? Naturalmente dobbiamo fare la spesa al negozio di commestibili. In cucina c’è sia il frigo che il congelatore?',
+              'Le cuccette hanno lenzuola e coperte? C’è una macchina da lavare per fare il bucato?',
+              'Nel bagno ci sono tutti i prodotti per la pulizia, e una scorta di carta igenica?',
+              'Per eventuali problemi con il motore, chi possiamo chiamare? C’è un numero per le emergenze – ACI?',
+              'Che altre domande dobbiamo preparare? Corsia preferenziale in autostrada?',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Il gavone del camper',
+              'il telefono cellulare',
+              'il carburante',
+              'benzina o gasolio (diesel)',
+              'La cucinetta',
+              'la cuccetta',
+              'il lenzuolo',
+              'le lenzuola',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Preposizioni con gli articoli',
+          },
+          {
+            type: 'columns',
+            headers: ['', 'il', 'lo', 'la', 'i', 'gli', 'le', 'esempio'],
+            rows: [
+              ['di', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'dello studente'],
+              ['a', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'all’aeroporto'],
+              ['da', 'dal', 'dallo', 'dalla', 'dai', 'dagli', 'dalle', 'dagli zii'],
+              ['in', 'nel', 'nello', 'nella', 'nei', 'negli', 'nelle', 'nello spazio'],
+              ['su', 'sul', 'sullo', 'sulla', 'sui', 'sugli', 'sulle', 'sugli aerei'],
+            ],
+          },
+        ],
       },
       {
         number: 9,
         title: 'In autostrada',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Leave Rome on the A24/A25 toward Abruzzo, with road signs, Telepass, and a stop for cappuccino.',
-        pdf: '/lessons/A1-Vacanza_9.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua nona lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Italia. Nell’ultima lezione abbiamo cambiato idea. Invece di volare in Sardegna, abbiamo deciso di noleggiare un camper e fare un bel giro per un paio di settimane, prima di volare in Sardegna.',
+              'Abbiamo pernottato un’altra notte a Roma e, dopo la prima colazione, partiamo per l’Abruzzo.',
+              'Il miglior collegamento fra Roma e l’Abruzzo è l’autostrada A24 / A25.',
+              'La nostra destinazione è l’area di parcheggio per camper La Volpe Rossa.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ci dirigiamo verso l’autostrada per l’Abruzzo. Seguiamo i cartelli per Pescara. Vedi i cartelli per l’autostrada? Di che colore sono i cartelli delle strade in Italia? Sono blu, verdi o bianchi.',
+              'I cartelli blu indicano le strade nazionali, mentre quelli verdi indicano le autostrade a pagamento.',
+              'Forse il cartello per Pescara indica anche il numero dell’autostrada A25.',
+              'L’entrata dell’autostrada A24 / A25 è la medesima. Prendiamo la corsia preferenziale per il Telepass. A circa 70 chilometri da Roma, la A24 si divide in A25 allo svincolo di Torano.',
+              'Il viaggio è abbastanza corto, ma forse ci fermiamo a un Autogrill per bere un bel cappuccino?',
+              'La destinazione è a Pescasseroli, che si raggiunge dall’uscita del casello di Pescina.',
+              'Al casello di Pescina il Telepass calcola la tariffa per il percorso e l’ammontare è addebitato alla nostra carta di credito. Ti piace questo percorso? Ti piacciono queste idee?',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Il cartello',
+              'la corsia preferenziale',
+              'l’Autogrill',
+              'il cappuccino',
+              'La destinazione',
+              'lo svincolo',
+              'il casello',
+              'la tariffa del percorso',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Pronomi di complemento indiretto: con piacere (323) o dispiacere (143)',
+          },
+          {
+            type: 'columns',
+            headers: ['', ''],
+            rows: [
+              ['Mi piace? A me non piace', 'Ci dispiace o a noi dispiace.'],
+              ['Ti dispiace aprire il finestrino?', 'Vi piace il cappuccino? (a voi)'],
+              ['Gli chiedi la direzione? Le chiedi scusa? (a lui – a lei)', 'Chiedi loro scusa.'],
+            ],
+          },
+        ],
       },
       {
         number: 10,
         title: 'Una passeggiata in montagna',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'A mountain walk from the Volpe Rossa camper area up to Castel Mancino above Pescasseroli.',
-        pdf: '/lessons/A1-Vacanza_10.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua decima lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Abruzzo. Nell’ultima lezione abbiamo viaggiato in camper da Roma al Parco Nazionale dell’Abruzzo. Abbiamo parcheggiato nell’area adibita per il rifugio La Volpe Rossa.',
+              'La destinazione di questa passeggiata è Castel Mancino – la fortificazione di Pescasseroli.',
+              'Le ruderi medievali sono aperte al pubblico e la torre offre una splendida vista panoramica a 360 gradi. La salita inizia dolcemente, ma è un po’ più ripida in cima. La torre si trova a circa 1300 metri d’altitudine, a 30 – 40 minuti di cammino. Il sentiero è ben demarcato (B3) ed è strutturato ad anello. Si può continuare da Castel Mancino fino al Monte Forcella, per un itinerario più lungo.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Sei pronto/a a fare una passeggiata in quota? In cima la salita è più ripida. Servono scarpe da trekking. Forse in quota c’è vento e farà freddo? Portiamo una giacca? Un cappello o una cuffia?',
+              'Certamente la borraccia e il pranzo al sacco. Cos’altro può servire per questa escursione?',
+              'Facciamo una passeggiata corta o un’escursione più lunga? Possiamo salire al castello e tornare, oppure continuare la passeggiata verso lo stazzo di Monte Forcella? A dipendenza del sentiero, il giro ad anello si allunga fino a 6 chilometri. Te la senti di marciare per 2 – 3 ore? (sentirsela v. rifl.)',
+              'Il Parco Nazionale d’Abruzzo si trova al confine delle regioni Lazio, al sud, e Abruzzo al nord.',
+              'Con una buona giornata la vista può arrivare al mare Mediterraneo. Sai che la A25 ci porta a Chieti, e poi giù lungo il mare verso Ortona e la città di Vasto sulla famosa Costa dei Trabocchi.',
+              'Sai che la nostra amica Nunzia si è trasferita in quella zona? Ti va di andarla a trovare? Possiamo parcheggiare il camper a casa sua, e fare un giro in bicicletta lungo la Via Verde. Una bella idea?',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Il castello',
+              'la torre',
+              'i ruderi',
+              'il sentiero',
+              'salita dolce o ripida',
+              'L’escursione',
+              'impermeabile',
+              'i guanti',
+              'la sciarpa',
+              'il binocolo',
+              'il confine',
+              'sui monti',
+              'sugli Appennini',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Sostantivi irregolari',
+          },
+          {
+            type: 'columns',
+            headers: ['singolare', 'plurale', 'singolare', 'plurale'],
+            rows: [
+              ['Il lenzuolo (m. s.)', 'le lenzuola (f. p.)', 'la mano (f. s.)', 'le mani (f. p.)'],
+              ['Il dito (m. s.)', 'le dita (f. p.)', 'l’uovo (m. s.)', 'le uova (f. p.)'],
+              ['L’orecchio (m. s.)', 'le orecchie (f. p.)', 'il ginocchio (m. s.)', 'le ginocchia (f. p.)'],
+            ],
+          },
+        ],
       },
       {
         number: 11,
         title: 'La contrada di Rizzacorno',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Drive to visit Nunzia in the contrada of Rizzacorno, a hamlet of Lanciano.',
-        pdf: '/lessons/A1-Vacanza_11.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua undicesima lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Abruzzo. Nell’ultima lezione dopo la passeggiata restiamo per la notte alla Volpe Rossa.',
+              'Ora immaginiamo una visita da Nunzia, che si è trasferita da Kenosha, WI all’Abruzzo. Nunzia ha passato diverse settimane di vacanza in Abruzzo per trovare la località più adatta alle sue necessità.',
+              'Non è facile trovare l’abitazione perfetta. Certamente non un rudere. Un casale, un rustico, una casa indipendente con terreno. Subito abitabile o da riattare? Dove ha trovato la sua abitazione? Forse nel comune di Lanciano, nelle frazioni di Fontanelle o Rizzacorno? Una frazione è anche chiamata contrada. Cerchiamo la contrada di Rizzacorno sulla carta stradale. Lungo la superstrada – SS84.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Vediamo di non perderci! Prima prendiamo la direzione per Pescara? Sì, va bene. Ma attenzione, la strada lungo la costa è la SP16, dopo l’aeroporto di Pescara, prendiamo la SS714 che scorre nell’entroterra, poi troviamo la SP16 che è più vicina al mare. Nel camper ascoltiamo la radio?',
+              'La radio ci avverte se ci sono problemi sulla strada – per esempio: lavori in corso, un veicolo fermo per incidente, o che viaggia in contromano. Prestare attenzione: Oggetti o animali sulla carreggiata!',
+              'Da Nunzia non possiamo arrivare a mani vuote. Ci fermiamo a comperare un regalo. Un dolce o dei fiori? Una bottiglia di vino? Ma tu sai se Nunzia beve alcolici? Con una scatola di cioccolatini non sbagli mai. Oggi la chiamiamo, così le diciamo a che ora pensiamo di arrivare.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'La località',
+              'la città',
+              'il villaggio',
+              'la frazione',
+              'la contrada',
+              'L’autostrada',
+              'la superstrada',
+              'la stradina',
+              'il marciapiede',
+              'la ciclopista',
+              'l’entroterra',
+              'la costa',
+              'SS = la superstrada',
+              'SP = la provinciale',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Verbi interessanti',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Prendere una direzione',
+              'seguire le indicazioni',
+              'è facile perdersi in Italia?',
+              'Prestare attenzione!',
+              'non sorpassare!',
+              'Funziona Waze in Italia?',
+            ],
+          },
+        ],
       },
       {
         number: 12,
         title: 'Aperitivo da Nunzia',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Arrive at Nunzia’s house for an aperitivo before lunch. Also listed under Al ristorante.',
-        pdf: '/lessons/A1-Vacanza_12.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua dodicesima lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Abruzzo. Nell’ultima lezione dopo aver passato la notte alla Volpe Rossa, ci siamo messi in strada per visitare Nunzia. La casa di Nunzia è nella contrada di Rizzacorno, una frazione del comune di Lanciano. L’abbiamo chiamata per avvisarla a che ora pensiamo di arrivare.',
+              'Per strada ci siamo fermati presso un negozio di alimentari per fare alcuni acquisti, per non arrivare da Nunzia a mani vuote. La andiamo a prendere e la invitiamo a pranzo.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione – non leggere le parti sottolineate',
+          },
+          {
+            type: 'dialogue',
+            turns: [
+              { speaker: 'Marco', text: 'telefona prima di arrivare: Ciao Nunzia, siamo a Lanciano, molto vicini a casa tua. Ti veniamo a prendere. Abbiamo riservato un tavolo alla Trattoria Amici della Forchetta, da Nando.' },
+              { speaker: 'Nunzia', text: 'Per che ora avete riservato?' },
+              { speaker: 'Marco', text: 'Per la una, così abbiamo tempo per un aperitivo a casa tua. Ti abbiamo portato una bottiglia di prosecco.' },
+              { speaker: 'Nunzia', text: 'Benissimo. Viaggiate con prudenza!' },
+              { speaker: 'Marco', text: 'Eccoci, siamo arrivati.' },
+              { speaker: 'Nunzia', text: 'Benvenuti! Che piacere, Marco e Anna. Forza, venite in casa. Ho preparato uno stuzzichino per l’aperitivo. Salame e formaggio.' },
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Fare i convenevoli – una conversazione per rompere il ghiaccio',
+          },
+          {
+            type: 'dialogue',
+            turns: [
+              { speaker: 'Nunzia', text: 'Com’è andato il viaggio?' },
+              { speaker: 'Marco', text: 'Molto bene, con pochissimo traffico.' },
+              { speaker: 'Anna', text: 'Marco è un ottimo conducente. Guida con prudenza.' },
+              { speaker: 'Marco', text: 'È bello viaggiare con Anna. Lei è sempre attenta alla strada, il perfetto co-pilota.' },
+              { speaker: 'Nunzia', text: 'Avanti, avanti. Entrate in casa. Facciamo cin-cin con un brindisi.' },
+              { speaker: 'Marco', text: 'Da quanto tempo abiti in questa casa?' },
+              { speaker: 'Nunzia', text: 'Dall’autunno del 2026.' },
+              { speaker: 'Anna', text: 'Sei in affitto o è casa tua?' },
+              { speaker: 'Nunzia', text: 'È di mia proprietà. L’ho comperata in contanti, senza mutuo.' },
+              { speaker: 'Marco', text: 'È una bella casetta. Sembra perfetta per te.' },
+              { speaker: 'Anna', text: 'Mi piace / piacciono molto .. la cucina, il camino, la sala.. i tappeti, i quadri, i mobili, i tovaglioli, i piatti, i bicchieri.' },
+              { speaker: 'Nunzia', text: 'Grazie per i complimenti. Ho trovato tutto d’occasione in negozi dell’usato. Non compero nulla di nuovo.' },
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Verbi interessanti',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Mettersi in strada',
+              'chiamare per avvisare + pronome: avvisarlo, avvisarla, avvisarli, avvisarvi',
+              'Non arrivare a mani vuote',
+              'andare / venire a prendere qualcuno',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Le stagioni',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'L’inverno',
+              'la primavera',
+              'l’estate',
+              'l’autunno',
+            ],
+          },
+        ],
       },
       {
         number: 13,
         title: 'A pranzo con Nunzia',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Lunch at Nando’s trattoria: reserve a table, order, and toast the meal. Also listed under Al ristorante.',
-        pdf: '/lessons/A1-Vacanza_13.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua tredicesima lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Abruzzo. Nell’ultima lezione siamo arrivati da Nunzia, a Lanciano. Nunzia ci ha invitato in casa e ci ha offerto un aperitivo, con uno spuntino, che vale come un antipasto. Dopo aver fatto i convenevoli, e gradito l’antipasto, eccoci ora in strada per il ristorante. Abbiamo prenotato un tavolo da Nando, alla Trattoria della Forchetta. Nando è un personaggio che da solo fa sia la cucina, che il servizio in sala. È sempre raccomandabile andare a pranzo o a cena in un locale dove lo chef, il capo cucina, ti serve al tavolo, ti consiglia su cosa è più fresco, o di stagione.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione – non leggere le parti sottolineate',
+          },
+          {
+            type: 'dialogue',
+            turns: [
+              { speaker: 'Marco', text: 'entra per primo: Buongiorno Nando. Abbiamo riservato un tavolo per 3, a nome Marco, per la una.' },
+              { speaker: 'Nando', text: 'Certo. Ecco il vostro tavolo. Prego, accomodatevi! Vi porto un aperitivo per cominciare?' },
+              { speaker: 'Nunzia', text: 'No, grazie. L’abbiamo già bevuto a casa.' },
+              { speaker: 'Marco', text: 'Nunzia ci ha detto che le Sue lasagne sono “la fine del mondo!” Vero?' },
+              { speaker: 'Nando', text: 'Verissimo. Le ho fatte ieri. Le lasagne sono sempre più buone il giorno dopo. Le abbiamo con la carne o vegetariane.' },
+              { speaker: 'Anna', text: 'Fantastico. Per me vegetariane.' },
+              { speaker: 'Nunzia', text: 'Vegetariane anche per me.' },
+              { speaker: 'Marco', text: 'Per me con la carne. E ci porta anche una bottiglia di rosso della casa? E una bottiglia grande d’acqua minerale gassata.' },
+              { speaker: 'Nando', text: 'Perfetto. Arrivo subito con le bevande e il cestino del pane.' },
+              { speaker: 'Anna', text: 'Ce ne porti anche una d’acqua liscia, piccola per favore.' },
+              { speaker: 'Marco', text: 'Avete fame?' },
+              { speaker: 'Anna', text: 'Sì, ma non roviniamoci l’appetito mangiando troppo pane.' },
+              { speaker: 'Nunzia', text: 'Vero! Mi piace troppo il pane fresco e croccante.' },
+              { speaker: 'Marco', text: 'Le lasagne sono buone sia appena sfornate, che riscaldate il giorno dopo.' },
+              { speaker: 'Nunzia', text: 'Sì, vedrai che Nando serve porzioni molto abbondanti. Ci saranno resti da portare a casa.' },
+              { speaker: 'Marco', text: 'I resti sono tutti per te, Nunzia, avrai da mangiare per alcuni giorni.' },
+              { speaker: 'Anna', text: 'Ecco Nando con le lasagne. Ho una fame da lupo!' },
+              { speaker: 'Nunzia', text: 'Mi raccomando, tenete un po’ di spazio per il dolce. Nando fa il tiramisù fresco. Ne ha ancora, vero Nando?' },
+              { speaker: 'Nando', text: 'Sì certo, ve ne metto da parte 3 piattini.' },
+              { speaker: 'Anna', text: 'Buon appetito.' },
+              { speaker: 'Anna e Marco', text: 'Grazie, buon appetito anche a te.' },
+              { speaker: 'Nunzia', text: 'Prima facciamo un brindisi. “Alziamo il bicchiere alla faccia di Curzio, che ci ha fatto conoscere.”' },
+              { speaker: 'Anna', text: 'E ci ha insegnato tante belle cose.' },
+              { speaker: 'Marco', text: 'E ci ha motivato a continuare a studiare. “Brindiamo a Curzio!”' },
+            ],
+          },
+          {
+            type: 'note',
+            text: 'I mesi – nota che giorni, mesi e stagioni si scrivono con l’iniziale minuscola.',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'gennaio',
+              'febbraio',
+              'marzo',
+              'aprile',
+              'maggio',
+              'giugno',
+              'luglio',
+              'agosto',
+              'settembre',
+              'ottobre',
+              'novembre',
+              'dicembre',
+            ],
+          },
+        ],
       },
     ],
   },
@@ -368,25 +889,218 @@ export const seriesList: LessonSeries[] = [
         title: 'Il segno della croce',
         sponsorId: 'giuseppe',
         levelLabel: 'A1 · Livello facile',
-        summary: 'Begin prayer with the Sign of the Cross, then learn the family and prayer vocabulary around it.',
-        pdf: '/lessons/A1-Segno_della_Croce.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Nel nome del Padre, del Figlio e dello spirito santo',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'columns',
+            headers: ['', '', '', ''],
+            rows: [
+              ['Il padre', 'la madre', 'Padre', 'Madre o Madonna'],
+              ['Il figlio', 'la figlia', 'i figli', 'le figlie'],
+              ['Il nome', 'nel nome', 'lo spirito', 'gli spiriti'],
+              ['Il santo', 'la santa', 'i santi', 'le sante'],
+            ],
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'santo é un nome, ma anche un aggettivo. Spirito ….',
+              'Il compito — i compiti — faccio ….',
+              'Faccio il segno della croce, poi prego.',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Attenzione: gli spiriti in inglese è “ghosts”.',
+          },
+          {
+            type: 'verbTable',
+            title: 'Verbi',
+            headers: ['', 'io', 'tu', 'lui/lei', 'noi', 'voi', 'loro'],
+            rows: [
+              ['Pregare', 'io prego', 'tu preghi', 'lui/lei prega', 'noi preghiamo', 'voi pregate', 'loro pregano'],
+              ['Iniziare', 'inizio', 'inizi', 'inizia', 'iniziamo', 'iniziate', 'iniziano'],
+              ['Fare', 'faccio', 'fai', 'fa', 'facciamo', 'fate', 'fanno'],
+            ],
+          },
+        ],
       },
       {
         number: 2,
         title: 'Padre Nostro',
         sponsorId: 'giuseppe',
         levelLabel: 'A1 · Livello facile',
-        summary: 'Learn the most common Our Father without changes, with vocabulary and imperative verbs.',
-        pdf: '/lessons/A1-PadreNostro_1.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Nel nome del Padre, del Figlio e dello spirito santo',
+              'Padre nostro che sei nel cielo,',
+              'sia fatta la tua volontà,',
+              'venga il tuo regno,',
+              'così in cielo, come in terra.',
+              'Dacci oggi il nostro pane quotidiano,',
+              'e rimettici i nostri debiti,',
+              'come noi li abbiamo rimessi ai nostri debitori,',
+              'e non ci indurre in tentazione,',
+              'ma liberaci dal male.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Vocabolario',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'il cielo',
+              'la terra',
+              'la volontà',
+              'il regno',
+              'il debito',
+              'i debiti',
+              'il debitore',
+              'i debitori',
+              'la tentazione',
+              'le tentazioni',
+              'il male',
+              'i mali',
+              'il maligno',
+              'i maligni',
+              'mio',
+              'tuo',
+              'suo',
+              'nostro',
+              'vostro',
+              'loro',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Attenzione: il maligno – devil. i maligni – the malicious folks.',
+          },
+          {
+            type: 'verbTable',
+            title: 'Verbi imperativi',
+            headers: ['', 'tu', 'Lei', 'noi', 'voi', 'loro'],
+            rows: [
+              ['Essere', 'sii', 'sia', 'siamo', 'siate', 'siano'],
+              ['Venire', 'vieni', 'venga', 'veniamo', 'venite', 'vengano'],
+              ['Fare', 'fa’ (fai)', 'faccia', 'facciamo', 'fate', 'facciano'],
+            ],
+          },
+          {
+            type: 'note',
+            text: 'This lesson is offered in several levels: 1 – we are learning the most popular prayer without changes. (easy level) 2 – we look at possible changes, as we find different versions. (medium level) 3 – how would you recite the prayer in dialect? (most advance difficulty level)',
+          },
+        ],
       },
       {
         number: 3,
         title: 'Padre Nostro — versioni alternative',
         sponsorId: 'giuseppe',
         levelLabel: 'B1 · Livello medio',
-        summary:
-          'Compare alternate wordings of the Our Father and talk about whether a prayer must always be recited the same way.',
-        pdf: '/lessons/B1-PadreNostro_2.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Nel nome del Padre, del Figlio e dello spirito santo',
+              'Padre nostro che sei nel cielo,',
+              'sia fatta la tua volontà,',
+              'venga il tuo regno,',
+              'così in cielo, come in terra.',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Alternativa: sia in cielo, così in terra. così in terra, come in cielo.',
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Dacci oggi il nostro pane quotidiano,',
+              'e rimettici i nostri debiti,',
+              'come noi li abbiamo rimessi ai nostri debitori,',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Alternativa presente: come noi li rimettiamo ai nostri debitori,',
+          },
+          {
+            type: 'verse',
+            lines: [
+              'e non ci indurre in tentazione,',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Alternativa: e non ci esporre alla tentazione,',
+          },
+          {
+            type: 'verse',
+            lines: [
+              'ma liberaci dal male.',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Alternative: ma liberaci dal maligno.',
+          },
+          {
+            type: 'note',
+            text: 'A me piace: ma liberaci da tutti i mali, soprattutto dai pensieri negativi.',
+          },
+          {
+            type: 'heading',
+            text: 'Spunti per la conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'La preghiera deve sempre essere recitata nello stesso modo?',
+              'C’è una differenza fra “indurre ed esporre” alla tentazione?',
+              'Quali cambiamenti suggeriresti?',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'This lesson is offered in several levels: 1 – we are learning the most popular prayer without changes. (easy level) 2 – we look at possible changes, as we find different versions. (medium level) 3 – how would you recite the prayer in dialect? (most advance difficulty level)',
+          },
+        ],
       },
     ],
   },
@@ -396,7 +1110,7 @@ export const seriesList: LessonSeries[] = [
     shortTitle: 'Al ristorante',
     levelLabel: 'A1 · Livello facile',
     description:
-      'Restaurant Italian — aperitivo at a friend’s house, then lunch at a trattoria. These are the same PDFs as In Vacanza lessons 12 and 13.',
+      'Restaurant Italian — aperitivo at a friend’s house, then lunch at a trattoria. These are the same lessons as In Vacanza 12 and 13.',
     sortOrder: 4,
     status: 'published',
     lessons: [
@@ -404,19 +1118,146 @@ export const seriesList: LessonSeries[] = [
         number: 1,
         title: 'Aperitivo da Nunzia',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Arrive for an aperitivo before lunch. Same lesson as In Vacanza 12.',
-        pdf: '/lessons/A1-Vacanza_12.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua dodicesima lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Abruzzo. Nell’ultima lezione dopo aver passato la notte alla Volpe Rossa, ci siamo messi in strada per visitare Nunzia. La casa di Nunzia è nella contrada di Rizzacorno, una frazione del comune di Lanciano. L’abbiamo chiamata per avvisarla a che ora pensiamo di arrivare.',
+              'Per strada ci siamo fermati presso un negozio di alimentari per fare alcuni acquisti, per non arrivare da Nunzia a mani vuote. La andiamo a prendere e la invitiamo a pranzo.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione – non leggere le parti sottolineate',
+          },
+          {
+            type: 'dialogue',
+            turns: [
+              { speaker: 'Marco', text: 'telefona prima di arrivare: Ciao Nunzia, siamo a Lanciano, molto vicini a casa tua. Ti veniamo a prendere. Abbiamo riservato un tavolo alla Trattoria Amici della Forchetta, da Nando.' },
+              { speaker: 'Nunzia', text: 'Per che ora avete riservato?' },
+              { speaker: 'Marco', text: 'Per la una, così abbiamo tempo per un aperitivo a casa tua. Ti abbiamo portato una bottiglia di prosecco.' },
+              { speaker: 'Nunzia', text: 'Benissimo. Viaggiate con prudenza!' },
+              { speaker: 'Marco', text: 'Eccoci, siamo arrivati.' },
+              { speaker: 'Nunzia', text: 'Benvenuti! Che piacere, Marco e Anna. Forza, venite in casa. Ho preparato uno stuzzichino per l’aperitivo. Salame e formaggio.' },
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Fare i convenevoli – una conversazione per rompere il ghiaccio',
+          },
+          {
+            type: 'dialogue',
+            turns: [
+              { speaker: 'Nunzia', text: 'Com’è andato il viaggio?' },
+              { speaker: 'Marco', text: 'Molto bene, con pochissimo traffico.' },
+              { speaker: 'Anna', text: 'Marco è un ottimo conducente. Guida con prudenza.' },
+              { speaker: 'Marco', text: 'È bello viaggiare con Anna. Lei è sempre attenta alla strada, il perfetto co-pilota.' },
+              { speaker: 'Nunzia', text: 'Avanti, avanti. Entrate in casa. Facciamo cin-cin con un brindisi.' },
+              { speaker: 'Marco', text: 'Da quanto tempo abiti in questa casa?' },
+              { speaker: 'Nunzia', text: 'Dall’autunno del 2026.' },
+              { speaker: 'Anna', text: 'Sei in affitto o è casa tua?' },
+              { speaker: 'Nunzia', text: 'È di mia proprietà. L’ho comperata in contanti, senza mutuo.' },
+              { speaker: 'Marco', text: 'È una bella casetta. Sembra perfetta per te.' },
+              { speaker: 'Anna', text: 'Mi piace / piacciono molto .. la cucina, il camino, la sala.. i tappeti, i quadri, i mobili, i tovaglioli, i piatti, i bicchieri.' },
+              { speaker: 'Nunzia', text: 'Grazie per i complimenti. Ho trovato tutto d’occasione in negozi dell’usato. Non compero nulla di nuovo.' },
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Verbi interessanti',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'Mettersi in strada',
+              'chiamare per avvisare + pronome: avvisarlo, avvisarla, avvisarli, avvisarvi',
+              'Non arrivare a mani vuote',
+              'andare / venire a prendere qualcuno',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Le stagioni',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'L’inverno',
+              'la primavera',
+              'l’estate',
+              'l’autunno',
+            ],
+          },
+        ],
       },
       {
         number: 2,
         title: 'A pranzo con Nunzia',
         sponsorId: 'lamacchia',
-        levelLabel: 'A1 · Livello facile',
-        summary:
-          'Order lunch at the trattoria and share the meal. Same lesson as In Vacanza 13.',
-        pdf: '/lessons/A1-Vacanza_13.pdf',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Ciao,',
+              'Questa è la tua tredicesima lezione di italiano prima di andare in vacanza, ma facciamo finta di già essere in Abruzzo. Nell’ultima lezione siamo arrivati da Nunzia, a Lanciano. Nunzia ci ha invitato in casa e ci ha offerto un aperitivo, con uno spuntino, che vale come un antipasto. Dopo aver fatto i convenevoli, e gradito l’antipasto, eccoci ora in strada per il ristorante. Abbiamo prenotato un tavolo da Nando, alla Trattoria della Forchetta. Nando è un personaggio che da solo fa sia la cucina, che il servizio in sala. È sempre raccomandabile andare a pranzo o a cena in un locale dove lo chef, il capo cucina, ti serve al tavolo, ti consiglia su cosa è più fresco, o di stagione.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Conversazione – non leggere le parti sottolineate',
+          },
+          {
+            type: 'dialogue',
+            turns: [
+              { speaker: 'Marco', text: 'entra per primo: Buongiorno Nando. Abbiamo riservato un tavolo per 3, a nome Marco, per la una.' },
+              { speaker: 'Nando', text: 'Certo. Ecco il vostro tavolo. Prego, accomodatevi! Vi porto un aperitivo per cominciare?' },
+              { speaker: 'Nunzia', text: 'No, grazie. L’abbiamo già bevuto a casa.' },
+              { speaker: 'Marco', text: 'Nunzia ci ha detto che le Sue lasagne sono “la fine del mondo!” Vero?' },
+              { speaker: 'Nando', text: 'Verissimo. Le ho fatte ieri. Le lasagne sono sempre più buone il giorno dopo. Le abbiamo con la carne o vegetariane.' },
+              { speaker: 'Anna', text: 'Fantastico. Per me vegetariane.' },
+              { speaker: 'Nunzia', text: 'Vegetariane anche per me.' },
+              { speaker: 'Marco', text: 'Per me con la carne. E ci porta anche una bottiglia di rosso della casa? E una bottiglia grande d’acqua minerale gassata.' },
+              { speaker: 'Nando', text: 'Perfetto. Arrivo subito con le bevande e il cestino del pane.' },
+              { speaker: 'Anna', text: 'Ce ne porti anche una d’acqua liscia, piccola per favore.' },
+              { speaker: 'Marco', text: 'Avete fame?' },
+              { speaker: 'Anna', text: 'Sì, ma non roviniamoci l’appetito mangiando troppo pane.' },
+              { speaker: 'Nunzia', text: 'Vero! Mi piace troppo il pane fresco e croccante.' },
+              { speaker: 'Marco', text: 'Le lasagne sono buone sia appena sfornate, che riscaldate il giorno dopo.' },
+              { speaker: 'Nunzia', text: 'Sì, vedrai che Nando serve porzioni molto abbondanti. Ci saranno resti da portare a casa.' },
+              { speaker: 'Marco', text: 'I resti sono tutti per te, Nunzia, avrai da mangiare per alcuni giorni.' },
+              { speaker: 'Anna', text: 'Ecco Nando con le lasagne. Ho una fame da lupo!' },
+              { speaker: 'Nunzia', text: 'Mi raccomando, tenete un po’ di spazio per il dolce. Nando fa il tiramisù fresco. Ne ha ancora, vero Nando?' },
+              { speaker: 'Nando', text: 'Sì certo, ve ne metto da parte 3 piattini.' },
+              { speaker: 'Anna', text: 'Buon appetito.' },
+              { speaker: 'Anna e Marco', text: 'Grazie, buon appetito anche a te.' },
+              { speaker: 'Nunzia', text: 'Prima facciamo un brindisi. “Alziamo il bicchiere alla faccia di Curzio, che ci ha fatto conoscere.”' },
+              { speaker: 'Anna', text: 'E ci ha insegnato tante belle cose.' },
+              { speaker: 'Marco', text: 'E ci ha motivato a continuare a studiare. “Brindiamo a Curzio!”' },
+            ],
+          },
+          {
+            type: 'note',
+            text: 'I mesi – nota che giorni, mesi e stagioni si scrivono con l’iniziale minuscola.',
+          },
+          {
+            type: 'vocab',
+            items: [
+              'gennaio',
+              'febbraio',
+              'marzo',
+              'aprile',
+              'maggio',
+              'giugno',
+              'luglio',
+              'agosto',
+              'settembre',
+              'ottobre',
+              'novembre',
+              'dicembre',
+            ],
+          },
+        ],
       },
     ],
   },
