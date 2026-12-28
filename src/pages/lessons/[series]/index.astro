@@ -41,7 +41,10 @@ const lessons = [...series.lessons].sort((a, b) => a.number - b.number);
               class="link-card group flex flex-wrap items-center justify-between gap-4"
             >
               <div>
-                <p class="section-label">Lezione {lesson.number}</p>
+                <p class="section-label">
+                  Lezione {lesson.number}
+                  {lesson.levelLabel ? ` · ${lesson.levelLabel}` : ''}
+                </p>
                 <h2 class="mt-1 font-display text-2xl font-semibold text-ink group-hover:text-flag-green">
                   {lesson.title}
                 </h2>

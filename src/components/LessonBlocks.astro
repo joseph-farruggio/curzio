@@ -94,6 +94,29 @@ const { blocks } = Astro.props;
         );
       }
 
+      if (block.type === 'verse') {
+        return (
+          <div class="lesson-verse space-y-1 text-center font-display text-xl italic leading-snug text-ink">
+            {block.lines.map((line) => (
+              <p>{line}</p>
+            ))}
+          </div>
+        );
+      }
+
+      if (block.type === 'dialogue') {
+        return (
+          <div class="prose-curzio space-y-3">
+            {block.turns.map((turn) => (
+              <p>
+                <span class="underline decoration-ink/40 underline-offset-2">{turn.speaker}:</span>{' '}
+                {turn.text}
+              </p>
+            ))}
+          </div>
+        );
+      }
+
       if (block.type === 'verbTable') {
         return (
           <section>
