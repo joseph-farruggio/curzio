@@ -888,9 +888,9 @@ export const seriesList: LessonSeries[] = [
     id: 'per-pregare',
     title: 'Parliamo Italiano per pregare',
     shortTitle: 'Per pregare',
-    levelLabel: 'A1–B1 · Various levels',
+    levelLabel: 'A1–D2 · Various levels',
     description:
-      'Italian through prayer — the Sign of the Cross and the Our Father. Lessons 1 and 2 are A1; lesson 3 is B1.',
+      'Italian through prayer — the Sign of the Cross and the Our Father, including alternative versions and dialect. Lessons 1 and 2 are A1; lesson 3 is B1; lessons 4 and 5 are dialect.',
     sortOrder: 4,
     status: 'published',
     lessons: [
@@ -963,16 +963,22 @@ export const seriesList: LessonSeries[] = [
             paragraphs: [
               'Buongiorno,',
               'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
-              'La preghiera inizia con il segno della croce. Poi il Padre Nostro',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
             ],
           },
           {
             type: 'verse',
             lines: [
               'Nel nome del Padre, del Figlio e dello spirito santo',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: [
               'Padre nostro che sei nel cielo,',
-              'sia fatta la tua volontà,',
+              'sia benedetto il tuo nome,',
               'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
               'così in cielo, come in terra.',
               'Dacci oggi il nostro pane quotidiano,',
               'e rimettici i nostri debiti,',
@@ -1015,13 +1021,19 @@ export const seriesList: LessonSeries[] = [
             text: 'Attenzione: il maligno – devil. i maligni – the malicious folks.',
           },
           {
-            type: 'verbTable',
-            title: 'Verbi imperativi',
-            headers: ['', 'tu', 'Lei', 'noi', 'voi', 'loro'],
+            type: 'heading',
+            text: 'Verbi imperativi',
+          },
+          {
+            type: 'columns',
+            headers: ['', '', '', ''],
             rows: [
-              ['Essere', 'sii', 'sia', 'siamo', 'siate', 'siano'],
-              ['Venire', 'vieni', 'venga', 'veniamo', 'venite', 'vengano'],
-              ['Fare', 'fa’ (fai)', 'faccia', 'facciamo', 'fate', 'facciano'],
+              ['Essere', '--', 'sii', 'sia'],
+              [' ', 'siamo', 'siate', 'siano'],
+              ['Venire', '--', 'vieni', 'venga'],
+              [' ', 'veniamo', 'venite', 'vengano'],
+              ['Fare', '--', 'fa’ (fai)', 'faccia'],
+              [' ', 'facciamo', 'fate', 'facciano'],
             ],
           },
           {
@@ -1048,9 +1060,15 @@ export const seriesList: LessonSeries[] = [
             type: 'verse',
             lines: [
               'Nel nome del Padre, del Figlio e dello spirito santo',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: [
               'Padre nostro che sei nel cielo,',
-              'sia fatta la tua volontà,',
+              'sia benedetto il tuo nome,',
               'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
               'così in cielo, come in terra.',
             ],
           },
@@ -1072,9 +1090,7 @@ export const seriesList: LessonSeries[] = [
           },
           {
             type: 'verse',
-            lines: [
-              'e non ci indurre in tentazione,',
-            ],
+            lines: ['e non ci indurre in tentazione,'],
           },
           {
             type: 'note',
@@ -1082,9 +1098,7 @@ export const seriesList: LessonSeries[] = [
           },
           {
             type: 'verse',
-            lines: [
-              'ma liberaci dal male.',
-            ],
+            lines: ['ma liberaci dal male.'],
           },
           {
             type: 'note',
@@ -1104,6 +1118,151 @@ export const seriesList: LessonSeries[] = [
               'La preghiera deve sempre essere recitata nello stesso modo?',
               'C’è una differenza fra “indurre ed esporre” alla tentazione?',
               'Quali cambiamenti suggeriresti?',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'This lesson is offered in several levels: 1 – we are learning the most popular prayer without changes. (easy level) 2 – we look at possible changes, as we find different versions. (medium level) 3 – how would you recite the prayer in dialect? (most advance difficulty level)',
+          },
+        ],
+      },
+      {
+        number: 4,
+        title: 'Par pregà in dialétt',
+        sponsorId: 'giuseppe',
+        levelLabel: 'Dialetto · Avanzato',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Bondì,',
+              'Prima da tacà quaicòss da importanza, bisogna sempru pregà.',
+              'Ul Segn da la Crus, pö un Pater Nòster. Sa tàca cunt ul Segn da la Crus e ul Pater Nòster, che i bagai imparan a scöla, quant sa leng ul Vangelo dal Sant Matteo, 6:9-13, cioè ul capitul 6, versett 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nal nòm dal Pater, dal Fiöö e dal Santu Spirit'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Pater nòster che set in cél,',
+              'al sia santificaa al tò nòm,',
+              'vengna ul tò regn,',
+              'e la sia faia la tua volontà,',
+              'cumè in cél e anca in tèra.',
+              'Dagh incöe ul nos pàn d’ogni dì,',
+              'e rimètigh i nos débat,',
+              'cumè nüm ai rimètum ai nos debitur,',
+              'e lassigh mia a la tentaziòn,',
+              'ma libera dal maa.',
+              'E che ‘l sia inscì.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Cià che’n parlum',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'La preghiera la dev vèss recitada inscì?',
+              'Ta cugniossat di variaziòn?',
+              'A gh’è na diferenza fra “lassà e mét” in tentaziòn?',
+              'Che cambiamenti ta dirèsset?',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'This lesson is offered in several levels: 1 – we are learning the most popular prayer without changes. (easy level) 2 – we look at possible changes, as we find different versions. (medium level) 3 – how would you recite the prayer in dialect? (most advance difficulty level)',
+          },
+        ],
+      },
+      {
+        number: 5,
+        title: 'Par pregà in dialétt — ticinese e milanese',
+        sponsorId: 'giuseppe',
+        levelLabel: 'Dialetto · Avanzato',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Bondì,',
+              'Questa leziòn vör dis’cüt la grafìa dal dialétt. La grafìa dal dialétt rispéccia la pronuncia. E inscì vörum anca vedé la diferenza da tütt i dialétt dal area insubrica.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Dialétt ticinés “da la ferruvia”',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Prima da tacà quaicòss da importanza, bisogna sempru pregà.',
+              'Ul Segn da la Crus, pö un Pater Nòster. Sa tàca cunt ul Segn da la Crus e ul Pater Nòster, che i bagai imparan a scöla, quant sa leng ul Vangelo dal Sant Matteo, 6:9-13, cioè ul capitul 6, versett 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nal nòm dal Pater, dal Fiöö e dal Santu Spirit'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Pater nòster che set in cél,',
+              'al sia santificaa al tò nòm,',
+              'vengna ul tò regn,',
+              'e la sia faia la tua volontà,',
+              'cumè in cél e anca in tèra.',
+              'Dagh incöe ul nos pàn d’ogni dì,',
+              'e rimèttigh i nos débat,',
+              'cumè nüm ai rimètum ai nos debitur,',
+              'e lassigh mia a la tentaziòn,',
+              'ma libera dal maa.',
+              'E che ‘l sia inscì.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Dialétt de Milan',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Prima da tacà quaicòss da importanza, bisogna sempru pregà.',
+              'Ul Segn da la Crus, poe un Pader Noster.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nal nòmm dal Pader, dal Fioe e dal Santu Spirit'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Pader nòster che seet in ciel,',
+              'el sia santificaa el tò nòmm,',
+              'ch’el vengna el tò regn,',
+              'e la sia fada la toa volontà,',
+              'come in ciel e anca in tèrra.',
+              'Dagh incoeu el nòster pan d’ògni dì,',
+              'e rimèttigh i nòster débit,',
+              'come anca numm ie rimèttom ai nòster debitur,',
+              'e lassigh nò a la tentazion,',
+              'ma tiregh via del mal.',
+              'E che ‘l sia inscì.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Cià che’n parlum',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'La pronuncia e la grafìa dal dialétt ticinéss in paragòn al milanés cambia póch. La diferenza püssee granda l’è nella grafìa di vocal cun la dieresi. Üga, Fiöö in ticinés, ma Uga, Fioe in Milanés.',
+              'I lèter dópi sa scrivan sempar semplici dentra na paròla, salvo “ss e zz” – dialétt gh’a la dópia “tt”, perché i è a la fin da la paròla.',
             ],
           },
           {
