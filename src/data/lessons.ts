@@ -876,12 +876,22 @@ export const seriesList: LessonSeries[] = [
   },
   {
     id: 'per-cantare',
-    title: 'Parliamo Italiano per cantare o per pregare',
+    title: 'Parliamo Italiano per cantare',
+    shortTitle: 'Per cantare',
+    levelLabel: 'Livello facile · Easy Level',
+    description: 'Italian through song — coming soon.',
+    sortOrder: 3,
+    status: 'coming',
+    lessons: [],
+  },
+  {
+    id: 'per-pregare',
+    title: 'Parliamo Italiano per pregare',
     shortTitle: 'Per pregare',
     levelLabel: 'A1–B1 · Various levels',
     description:
       'Italian through prayer — the Sign of the Cross and the Our Father. Lessons 1 and 2 are A1; lesson 3 is B1.',
-    sortOrder: 3,
+    sortOrder: 4,
     status: 'published',
     lessons: [
       {
@@ -1111,7 +1121,7 @@ export const seriesList: LessonSeries[] = [
     levelLabel: 'A1 · Livello facile',
     description:
       'Restaurant Italian — aperitivo at a friend’s house, then lunch at a trattoria. These are the same lessons as In Vacanza 12 and 13.',
-    sortOrder: 4,
+    sortOrder: 5,
     status: 'published',
     lessons: [
       {
@@ -1267,7 +1277,7 @@ export const seriesList: LessonSeries[] = [
     shortTitle: 'Per lavoro o studiare',
     levelLabel: 'Medium Level',
     description: 'Work and study Italian — coming soon.',
-    sortOrder: 5,
+    sortOrder: 6,
     status: 'coming',
     lessons: [],
   },
@@ -1278,7 +1288,7 @@ export const seriesList: LessonSeries[] = [
     levelLabel: 'Special focus',
     description:
       'Permesso di residenza in Italia or Switzerland, or Italian / Swiss citizenship — coming soon.',
-    sortOrder: 6,
+    sortOrder: 7,
     status: 'coming',
     lessons: [],
   },
@@ -1288,7 +1298,7 @@ export const seriesList: LessonSeries[] = [
     shortTitle: 'Dialétt Ticines',
     levelLabel: 'Advanced · Dialect',
     description: 'Ticinese dialect — challenging pronunciation and writing — coming soon.',
-    sortOrder: 7,
+    sortOrder: 8,
     status: 'coming',
     lessons: [],
   },

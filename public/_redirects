@@ -1,0 +1,4 @@
+# Old combined “cantare o pregare” URLs now live under Per pregare.
+# Force so these win even if a static file is present at the old path.
+/lessons/per-cantare    /lessons/per-pregare         301!
+/lessons/per-cantare/*  /lessons/per-pregare/:splat  301!
