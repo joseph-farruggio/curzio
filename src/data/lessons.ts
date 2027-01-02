@@ -10,7 +10,10 @@ export type LessonBlock =
   | { type: 'dialogue'; turns: { speaker: string; text: string }[] };
 
 export type Lesson = {
+  /** Stable URL id. May differ from display order when later lessons are inserted. */
   number: number;
+  /** Position in the series listing. Defaults to `number`. */
+  order?: number;
   title: string;
   sponsorId?: string;
   /** Per-lesson CEFR / Curzio level, when it differs from the series label. */
@@ -876,16 +879,27 @@ export const seriesList: LessonSeries[] = [
   },
   {
     id: 'per-cantare',
-    title: 'Parliamo Italiano per cantare o per pregare',
-    shortTitle: 'Per pregare',
-    levelLabel: 'A1–B1 · Various levels',
-    description:
-      'Italian through prayer — the Sign of the Cross and the Our Father. Lessons 1 and 2 are A1; lesson 3 is B1.',
+    title: 'Parliamo Italiano per cantare',
+    shortTitle: 'Per cantare',
+    levelLabel: 'Livello facile · Easy Level',
+    description: 'Italian through song — coming soon.',
     sortOrder: 3,
+    status: 'coming',
+    lessons: [],
+  },
+  {
+    id: 'per-pregare',
+    title: 'Parliamo Italiano per pregare',
+    shortTitle: 'Per pregare',
+    levelLabel: 'A1–D2 · Various levels',
+    description:
+      'Italian through prayer — the Sign of the Cross and the Our Father, from A1 through dialect. Lessons 2–9 follow Curzio’s Padre Nostro series.',
+    sortOrder: 4,
     status: 'published',
     lessons: [
       {
         number: 1,
+        order: 1,
         title: 'Il segno della croce',
         sponsorId: 'giuseppe',
         levelLabel: 'A1 · Livello facile',
@@ -944,7 +958,8 @@ export const seriesList: LessonSeries[] = [
       },
       {
         number: 2,
-        title: 'Padre Nostro',
+        order: 2,
+        title: 'Padre Nostro — A1',
         sponsorId: 'giuseppe',
         levelLabel: 'A1 · Livello facile',
         blocks: [
@@ -953,16 +968,20 @@ export const seriesList: LessonSeries[] = [
             paragraphs: [
               'Buongiorno,',
               'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
-              'La preghiera inizia con il segno della croce. Poi il Padre Nostro',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
             ],
           },
           {
             type: 'verse',
+            lines: ['Nel nome del Padre, del Figlio e dello Spirito Santo'],
+          },
+          {
+            type: 'verse',
             lines: [
-              'Nel nome del Padre, del Figlio e dello spirito santo',
               'Padre nostro che sei nel cielo,',
-              'sia fatta la tua volontà,',
+              'sia benedetto il tuo nome,',
               'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
               'così in cielo, come in terra.',
               'Dacci oggi il nostro pane quotidiano,',
               'e rimettici i nostri debiti,',
@@ -1005,13 +1024,19 @@ export const seriesList: LessonSeries[] = [
             text: 'Attenzione: il maligno – devil. i maligni – the malicious folks.',
           },
           {
-            type: 'verbTable',
-            title: 'Verbi imperativi',
-            headers: ['', 'tu', 'Lei', 'noi', 'voi', 'loro'],
+            type: 'heading',
+            text: 'Verbi imperativi',
+          },
+          {
+            type: 'columns',
+            headers: ['', '', '', ''],
             rows: [
-              ['Essere', 'sii', 'sia', 'siamo', 'siate', 'siano'],
-              ['Venire', 'vieni', 'venga', 'veniamo', 'venite', 'vengano'],
-              ['Fare', 'fa’ (fai)', 'faccia', 'facciamo', 'fate', 'facciano'],
+              ['Essere', '--', 'sii', 'sia'],
+              [' ', 'siamo', 'siate', 'siano'],
+              ['Venire', '--', 'vieni', 'venga'],
+              [' ', 'veniamo', 'venite', 'vengano'],
+              ['Fare', '--', 'fa’ (fai)', 'faccia'],
+              [' ', 'facciamo', 'fate', 'facciano'],
             ],
           },
           {
@@ -1021,8 +1046,72 @@ export const seriesList: LessonSeries[] = [
         ],
       },
       {
+        number: 6,
+        order: 3,
+        title: 'Padre Nostro — A2: possessivi e pronomi',
+        sponsorId: 'giuseppe',
+        levelLabel: 'A2 · Livello facile',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nel nome del Padre, del Figlio e dello Spirito Santo'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Padre nostro che sei nel cielo,',
+              'sia benedetto il tuo nome,',
+              'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
+              'così in cielo, come in terra.',
+              'Dacci oggi il nostro pane quotidiano,',
+              'e rimettici i nostri debiti,',
+              'come noi li abbiamo rimessi ai nostri debitori,',
+              'e non ci indurre in tentazione,',
+              'ma liberaci dal male.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Spunti per la conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'I possessivi e i pronomi. Quando preghiamo, parliamo con Dio. Nella preghiera del Padre Nostro troviamo parole che indicano a chi appartiene qualcosa.',
+              'Tuo e nostro sono aggettivi possessivi. Qual è la differenza fra tuo e nostro nella preghiera?',
+              'Diciamo il tuo nome, il tuo regno e la tua volontà quando parliamo di Dio. Diciamo invece il nostro pane e i nostri debiti quando parliamo di noi.',
+              'La parola (il verbo + pronome) dacci significa “dai a noi’’. La parola rimettici significa rimetti a noi; e liberaci significa libera noi, cioè sciogli il controllo che il maligno ha su di noi.',
+              'Queste parole sono molto utili anche nella vita quotidiana.',
+              'Esempi: Dammi un bicchiere d’acqua. Dacci un po’ di tempo. Aiutaci a capire. Perdonami.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Esercizi',
+          },
+          {
+            type: 'columns',
+            headers: ['', ''],
+            rows: [
+              ['Qual è la differenza tra mio e nostro?', 'Come puoi chiedere aiuto a un amico?'],
+              ['Trasforma “dai a me” in una sola parola.', 'Per che cosa ringrazi Dio ogni giorno?'],
+            ],
+          },
+        ],
+      },
+      {
         number: 3,
-        title: 'Padre Nostro — versioni alternative',
+        order: 4,
+        title: 'Padre Nostro — B1: versioni alternative',
         sponsorId: 'giuseppe',
         levelLabel: 'B1 · Livello medio',
         blocks: [
@@ -1031,16 +1120,20 @@ export const seriesList: LessonSeries[] = [
             paragraphs: [
               'Buongiorno,',
               'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
-              'La preghiera inizia con il segno della croce. Poi il Padre Nostro',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
             ],
           },
           {
             type: 'verse',
+            lines: ['Nel nome del Padre, del Figlio e dello Spirito Santo'],
+          },
+          {
+            type: 'verse',
             lines: [
-              'Nel nome del Padre, del Figlio e dello spirito santo',
               'Padre nostro che sei nel cielo,',
-              'sia fatta la tua volontà,',
+              'sia benedetto il tuo nome,',
               'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
               'così in cielo, come in terra.',
             ],
           },
@@ -1062,9 +1155,7 @@ export const seriesList: LessonSeries[] = [
           },
           {
             type: 'verse',
-            lines: [
-              'e non ci indurre in tentazione,',
-            ],
+            lines: ['e non ci indurre in tentazione,'],
           },
           {
             type: 'note',
@@ -1072,9 +1163,7 @@ export const seriesList: LessonSeries[] = [
           },
           {
             type: 'verse',
-            lines: [
-              'ma liberaci dal male.',
-            ],
+            lines: ['ma liberaci dal male.'],
           },
           {
             type: 'note',
@@ -1102,6 +1191,432 @@ export const seriesList: LessonSeries[] = [
           },
         ],
       },
+      {
+        number: 7,
+        order: 5,
+        title: 'Padre Nostro — B2: congiuntivo e imperativo',
+        sponsorId: 'giuseppe',
+        levelLabel: 'B2 · Livello medio',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nel nome del Padre, del Figlio e dello Spirito Santo'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Padre nostro che sei nel cielo,',
+              'sia benedetto il tuo nome,',
+              'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
+              'così in cielo, come in terra.',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Alternativa: sia in cielo, così in terra. così in terra, come in cielo.',
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Dacci oggi il nostro pane quotidiano,',
+              'e rimettici i nostri debiti,',
+              'come noi li abbiamo rimessi ai nostri debitori,',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'Alternativa presente: come noi li rimettiamo ai nostri debitori,',
+          },
+          {
+            type: 'verse',
+            lines: ['e non ci indurre in tentazione,'],
+          },
+          {
+            type: 'note',
+            text: 'Alternativa: e non ci esporre alla tentazione,',
+          },
+          {
+            type: 'verse',
+            lines: ['ma liberaci dal male.'],
+          },
+          {
+            type: 'note',
+            text: 'Alternative: ma liberaci dal maligno.',
+          },
+          {
+            type: 'note',
+            text: 'A me piace: ma liberaci da tutti i mali, soprattutto dai pensieri negativi.',
+          },
+          {
+            type: 'heading',
+            text: 'Spunti per la conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Il congiuntivo e l’imperativo. Nel Padre Nostro incontriamo diverse forme verbali che esprimono desideri, richieste e invocazioni.',
+              'Le espressioni “sia benedetto”, “venga e sia fatta”, contengono verbi al congiuntivo presente. In questo contesto, il congiuntivo ha una funzione esortativa: non descrive semplicemente una realtà, ma esprime ciò che desideriamo avvenga.',
+              'Nelle espressioni “dacci”, “rimettici” e “liberaci”, invece, troviamo l’imperativo accompagnato dal pronome “ci”.',
+              'Osserviamo inoltre l’espressione “li abbiamo rimessi”. Il pronome diretto “li” si riferisce ai debiti e precede il verbo. Il participio passato “rimessi”, concorda con il pronome nel genere e nel numero.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Esempi',
+          },
+          {
+            type: 'columns',
+            headers: ['', ''],
+            rows: [
+              ['Sia fatta giustizia.', 'Hai ricevuto i documenti? – Sì, li ho ricevuti.'],
+              ['Hai riscaldato la minestra?', '- No, non l’ho riscaldata. La preferisco fredda.'],
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Esercizi',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Spiega la differenza tra viene e venga.',
+              'Crea tre frasi utilizzando il congiuntivo esortativo.',
+              'Spiega perché si dice “li abbiamo rimessi” e non “li abbiamo rimesso”.',
+              'Trasforma alcuni imperativi aggiungendo un pronome personale.',
+            ],
+          },
+        ],
+      },
+      {
+        number: 8,
+        order: 6,
+        title: 'Padre Nostro — C1: sintassi e significato',
+        sponsorId: 'giuseppe',
+        levelLabel: 'C1 · Livello avanzato',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nel nome del Padre, del Figlio e dello Spirito Santo'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Padre nostro che sei nel cielo,',
+              'sia benedetto il tuo nome,',
+              'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
+              'così in cielo, come in terra.',
+              'Dacci oggi il nostro pane quotidiano,',
+              'e rimettici i nostri debiti,',
+              'come noi li abbiamo rimessi ai nostri debitori,',
+              'e non ci indurre in tentazione,',
+              'ma liberaci dal male.',
+              'E così sia.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Sintassi e significato',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Dal punto di vista linguistico, il Padre Nostro costituisce un interessante esempio di come la struttura grammaticale possa contribuire al significato di un testo. Nella prima parte della preghiera prevalgono le espressioni riferite a Dio, mediante gli aggettivi possessivi di seconda persona singolare. Nella seconda parte, invece, l’attenzione si sposta verso le necessità umane, espresse attraverso la prima persona plurale.',
+              'Particolarmente significativa è la costruzione comparativa introdotta da “come”, che stabilisce una relazione tra il perdono richiesto a Dio e quello accordato agli altri. Anche il termine “debito” merita attenzione. Sebbene appartenga comunemente al linguaggio economico, assume qui un significato figurato e morale. Forse il perdono di un torto?',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Spunti per la conversazione',
+          },
+          {
+            type: 'heading',
+            text: 'Esempi',
+          },
+          {
+            type: 'columns',
+            headers: ['', ''],
+            rows: [
+              ['Essere in debito con qualcuno.', 'Avere un debito di riconoscenza.'],
+              ['Portare un peso sulla coscienza.', 'Essere liberati da un’oppressione.'],
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Esercizi',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Quale funzione svolgono gli aggettivi possessivi nella struttura della preghiera?',
+              'In che modo il contesto modifica il significato della parola debito?',
+              'Qual è la funzione della congiunzione “ma” nell’ultima frase?',
+              'Perché la preghiera utilizza prevalentemente la prima persona plurale, anziché quella singolare?',
+            ],
+          },
+        ],
+      },
+      {
+        number: 9,
+        order: 7,
+        title: 'Padre Nostro — C2: analisi linguistica e retorica',
+        sponsorId: 'giuseppe',
+        levelLabel: 'C2 · Livello avanzato',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Buongiorno,',
+              'Prima di iniziare qualsiasi grande compito, bisogna pregare.',
+              'La preghiera inizia con il segno della croce. Poi il Padre Nostro, che si impara leggendo il Vangelo di Matteo 6:9-13, cioè capitolo 6, versetti 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nel nome del Padre, del Figlio e dello Spirito Santo'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Padre nostro che sei nel cielo,',
+              'sia benedetto il tuo nome,',
+              'venga il tuo regno,',
+              'e sia fatta la tua volontà,',
+              'così in cielo, come in terra.',
+              'Dacci oggi il nostro pane quotidiano,',
+              'e rimettici i nostri debiti,',
+              'come noi li abbiamo rimessi ai nostri debitori,',
+              'e non ci indurre in tentazione,',
+              'ma liberaci dal male.',
+              'E così sia.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Analisi linguistica e retorica',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Il Padre Nostro si presta a un’analisi approfondita delle interrelazioni tra morfosintassi, semantica, pragmatica e registro liturgico. L’alternanza tra il congiuntivo esortativo e l’imperativo non costituisce una semplice variazione morfologica, bensì contribuisce a distinguere le diverse modalità attraverso le quali vengono formulate le invocazioni.',
+              'Le preposizioni iniziali, caratterizzate da un evidente parallelismo sintattico, conferiscono al testo una particolare coesione retorica. La reiterazione degli aggettivi possessivi, unitamente alla successiva transazione dalla seconda persona singolare alla prima persona plurale, determina un preciso sviluppo tematico. Merita inoltre considerazione la polisemia di termini quali debito, male e tentazione, il cui valore semantico non può essere circoscritto alle rispettive accezioni di uso quotidiano.',
+              'Infine, la concisione del testo, ottenuta anche mediante strutture ellittiche e costruzioni pronominali, evidenzia come l’economia linguistica non implichi necessariamente una riduzione della complessità concettuale.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Spunti per l’analisi e la conversazione',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Illustra la distinzione tra la forma grammaticale di un verbo e la sua funzione pragmatica.',
+              'Analizza il parellelismo sintattico delle invocazioni iniziali.',
+              'Esamina il rapporto tra polisemia (esempi di parole che conosci: penne per scrivere, degli uccelli, o forma di pasta), contesto biblico e registro liturgico.',
+              'In quale misura la disposizione degli elementi sintattici contribuisce alla forza retorica della preghiera?',
+              'Elabora un commento linguistico che evidenzi la complessità del testo senza alternarne il contenuto.',
+            ],
+          },
+        ],
+      },
+      {
+        number: 4,
+        order: 8,
+        title: 'Padre Nostro in dialetto ticinese — D1',
+        sponsorId: 'giuseppe',
+        levelLabel: 'D1 · Dialetto · Livell avanzaa',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Bondì,',
+              'Prima da tacà quaicòss da importanza, bisogna sempru pregà.',
+              'Ul Segn da la Crus, pö un Pater Nòster. Sa tàca cunt ul Segn da la Crus e ul Pater Nòster, che i bagai imparan a scöla, quant sa leng ul Vangelo dal Sant Matteo, 6:9-13, cioè ul capitul 6, versett 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nal nòm dal Pater, dal Fiöö e dal Santu Spirit'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Pater nòster che set in cél,',
+              'al sia santificaa al tò nòm,',
+              'vengna ul tò regn,',
+              'e la sia faia la tua volontà,',
+              'cumè in cél e anca in tèra.',
+              'Dagh incöe ul nos pàn d’ogni dì,',
+              'e rimètigh i nos débat,',
+              'cumè nüm ai rimètum ai nos debitur,',
+              'e lassigh mia a la tentaziòn,',
+              'ma libera dal maa.',
+              'E che ‘l sia inscì.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Cià che’n parlum',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'La preghiera la dev vèss recitada inscì?',
+              'Ta cugniossat di variaziòn?',
+              'A gh’è na diferenza fra “lassà e mét” in tentaziòn?',
+              'Che cambiamenti ta disarèsset?',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'This lesson is offered in several levels: 1 – we are learning the most popular prayer without changes. (easy level) 2 – we look at possible changes, as we find different versions. (medium level) 3 – how would you recite the prayer in dialect? (most advance difficulty level)',
+          },
+        ],
+      },
+      {
+        number: 5,
+        order: 9,
+        title: 'Padre Nostro: ticinese e milanese — D2',
+        sponsorId: 'giuseppe',
+        levelLabel: 'D2 · Dialetto · Livell avanzaa',
+        blocks: [
+          {
+            type: 'prose',
+            paragraphs: [
+              'Bondì,',
+              'Questa leziòn vör dis’cüt la grafìa dal dialétt. La grafìa dal dialétt rispéccia la pronuncia. E inscì vörum anca vedé la diferenza tra tütt i dialétt dal area insubrica.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Dialétt ticinés “da la feruvia”',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Prima da tacà quaicòss da importanza, bisogna sempru pregà.',
+              'Ul Segn da la Crus, pö un Pater Nòster. Sa tàca cunt ul Segn da la Crus e ul Pater Nòster, che i bagai imparan a scöla, quant sa leng ul Vangelo dal Sant Matteo, 6:9-13, cioè ul capitul 6, versett 9 a 13.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nal nòm dal Pater, dal Fiöö e dal Santu Spirit'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Pater nòster che set in cél,',
+              'al sia santificaa al tò nòm,',
+              'vengna ul tò regn,',
+              'e la sia faia la tua volontà,',
+              'cumè in cél e anca in tèra.',
+              'Dagh incöe ul nos pàn d’ogni dì,',
+              'e rimèttigh i nos débat,',
+              'cumè nüm ai rimètum ai nos debitur,',
+              'e lassigh mia a la tentaziòn,',
+              'ma libera dal maa.',
+              'E che ‘l sia inscì.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Dialétt de Milan',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'Prima da tacà quaicòss da importanza, bisogna sempru pregà.',
+              'Ul Segn da la Crus, poe un Pader Noster.',
+            ],
+          },
+          {
+            type: 'verse',
+            lines: ['Nal nòmm dal Pader, dal Fioe e dal Santu Spirit'],
+          },
+          {
+            type: 'verse',
+            lines: [
+              'Pader nòster che seet in ciel,',
+              'el sia santificaa el tò nòmm,',
+              'ch’el vengna el tò regn,',
+              'e la sia fada la toa volontà,',
+              'come in ciel e anca in tèrra.',
+              'Dagh incoeu el nòster pan d’ògni dì,',
+              'e rimèttigh i nòster débit,',
+              'come anca numm ie rimèttom ai nòster debitur,',
+              'e lassigh nò a la tentazion,',
+              'ma tiregh via del mal.',
+              'E che ‘l sia inscì.',
+            ],
+          },
+          {
+            type: 'heading',
+            text: 'Cià che’n pàrlum',
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'La pronuncia e la grafìa dal dialétt ticinéss in paragòn al milanés cambia póch. La diferenza püssee granda l’è ne la grafìa di vocal cun la dieresi. Üga, Fiöö in ticinés, ma Uga, Fioe in Milanés.',
+              'I léter dópi sa scrivan sempar semplici denta na paròla, salvo “ss e zz” – dialétt gh’a la dópia “tt”, perché i è a la fin da la paròla.',
+              'I léter consonant a la fin da la paròla, cambian ul significaa.',
+            ],
+          },
+          {
+            type: 'columns',
+            headers: ['', '', '', '', '', ''],
+            rows: [['pas', 'pass', 'nas', 'nass', 'pés', 'péss']],
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'I léter c, g, sc, cc, gg a la fin da la paròla, sa pronuncian dulz',
+              'Esempi: lacc nòcc técc',
+              'I léter ch e gh, sa pronuncian dür',
+              'Esempi: runch sangh cinch',
+              'La létera “s” cambia la pronuncia quant che gh’è una consonant e mia na vocal',
+            ],
+          },
+          {
+            type: 'columns',
+            headers: ['', '', ''],
+            rows: [
+              ['strada', 'pasta', 'fastidi'],
+              ['saa', 'sacocia', 'saéta'],
+            ],
+          },
+          {
+            type: 'prose',
+            paragraphs: [
+              'A gh’a vö un apostrofo quant che gh’è una consonant cunt un sòn separàa',
+              'Esempi: s’ciòpp s’cepàt s’giaff',
+              'Paròll che tacàn una t, quant che gh’è una paròla cunt una vocal',
+              'Esempi: Sant Antoni cunt un can',
+              'ma San Giuvàn cun la sua mamm',
+            ],
+          },
+          {
+            type: 'note',
+            text: 'This lesson is offered in several levels: 1 – we are learning the most popular prayer without changes. (easy level) 2 – we look at possible changes, as we find different versions. (medium level) 3 – how would you recite the prayer in dialect? (most advance difficulty level)',
+          },
+        ],
+      },
     ],
   },
   {
@@ -1111,7 +1626,7 @@ export const seriesList: LessonSeries[] = [
     levelLabel: 'A1 · Livello facile',
     description:
       'Restaurant Italian — aperitivo at a friend’s house, then lunch at a trattoria. These are the same lessons as In Vacanza 12 and 13.',
-    sortOrder: 4,
+    sortOrder: 5,
     status: 'published',
     lessons: [
       {
@@ -1267,7 +1782,7 @@ export const seriesList: LessonSeries[] = [
     shortTitle: 'Per lavoro o studiare',
     levelLabel: 'Medium Level',
     description: 'Work and study Italian — coming soon.',
-    sortOrder: 5,
+    sortOrder: 6,
     status: 'coming',
     lessons: [],
   },
@@ -1278,7 +1793,7 @@ export const seriesList: LessonSeries[] = [
     levelLabel: 'Special focus',
     description:
       'Permesso di residenza in Italia or Switzerland, or Italian / Swiss citizenship — coming soon.',
-    sortOrder: 6,
+    sortOrder: 7,
     status: 'coming',
     lessons: [],
   },
@@ -1288,7 +1803,7 @@ export const seriesList: LessonSeries[] = [
     shortTitle: 'Dialétt Ticines',
     levelLabel: 'Advanced · Dialect',
     description: 'Ticinese dialect — challenging pronunciation and writing — coming soon.',
-    sortOrder: 7,
+    sortOrder: 8,
     status: 'coming',
     lessons: [],
   },
@@ -1311,6 +1826,10 @@ export function getLesson(
   const index = series.lessons.findIndex((l) => l.number === number);
   if (index === -1) return undefined;
   return { series, lesson: series.lessons[index], index };
+}
+
+export function lessonOrder(lesson: Lesson): number {
+  return lesson.order ?? lesson.number;
 }
 
 export function lessonPath(seriesId: string, number: number): string {

@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
-import { getSeries, lessonPath, seriesList } from '../../../data/lessons';
+import { getSeries, lessonOrder, lessonPath, seriesList } from '../../../data/lessons';
 
 export function getStaticPaths() {
   return seriesList
@@ -18,7 +18,7 @@ if (!series) {
   return Astro.redirect('/lessons');
 }
 
-const lessons = [...series.lessons].sort((a, b) => a.number - b.number);
+const lessons = [...series.lessons].sort((a, b) => lessonOrder(a) - lessonOrder(b));
 ---
 
 <Layout
@@ -38,18 +38,18 @@ const lessons = [...series.lessons].sort((a, b) => a.number - b.number);
           <li>
             <a
               href={lessonPath(series.id, lesson.number)}
-              class="link-card group flex flex-wrap items-center justify-between gap-4"
+              class="link-card group flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
             >
-              <div>
+              <div class="min-w-0">
                 <p class="section-label">
-                  Lezione {lesson.number}
+                  Lezione {lessonOrder(lesson)}
                   {lesson.levelLabel ? ` · ${lesson.levelLabel}` : ''}
                 </p>
                 <h2 class="mt-1 font-display text-2xl font-semibold text-ink group-hover:text-flag-green">
                   {lesson.title}
                 </h2>
               </div>
-              <span class="font-display text-lg text-flag-green">
+              <span class="shrink-0 font-display text-lg text-flag-green">
                 Open
                 <span class="link-card-arrow" aria-hidden="true">
                   →

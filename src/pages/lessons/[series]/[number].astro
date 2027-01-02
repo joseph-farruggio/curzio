@@ -7,6 +7,7 @@ import PrintButton from '../../../components/PrintButton.astro';
 import { getSponsor } from '../../../data/sponsors';
 import {
   getLesson,
+  lessonOrder,
   lessonPath,
   seriesList,
   seriesPath,
@@ -29,19 +30,20 @@ if (!found) {
 }
 
 const { series, lesson } = found;
-const sorted = [...series.lessons].sort((a, b) => a.number - b.number);
+const sorted = [...series.lessons].sort((a, b) => lessonOrder(a) - lessonOrder(b));
 const sortedIndex = sorted.findIndex((l) => l.number === lesson.number);
 const prev = sortedIndex > 0 ? sorted[sortedIndex - 1] : null;
 const next = sortedIndex < sorted.length - 1 ? sorted[sortedIndex + 1] : null;
 const sponsor = getSponsor(lesson.sponsorId);
 const levelLabel = lesson.levelLabel ?? series.levelLabel;
+const displayNumber = lessonOrder(lesson);
 
-const pageTitle = `Lezione ${lesson.number}: ${lesson.title}`;
+const pageTitle = `Lezione ${displayNumber}: ${lesson.title}`;
 ---
 
 <Layout
   title={pageTitle}
-  description={`${series.title} — Lezione ${lesson.number}: ${lesson.title}`}
+  description={`${series.title} — Lezione ${displayNumber}: ${lesson.title}`}
   printable
 >
   <article class="site-wrap page-pad pb-16">
@@ -59,7 +61,7 @@ const pageTitle = `Lezione ${lesson.number}: ${lesson.title}`;
     <header class="lesson-header mb-10 border-b border-ink/8 pb-8">
       <p class="section-label">{levelLabel}</p>
       <p class="mt-3 font-ui text-sm font-semibold uppercase tracking-wider text-ink-muted">
-        Lezione {lesson.number}
+        Lezione {displayNumber}
       </p>
       <h1 class="mt-2 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
         {lesson.title}
@@ -91,7 +93,7 @@ const pageTitle = `Lezione ${lesson.number}: ${lesson.title}`;
             href={lessonPath(series.id, prev.number)}
             class="btn-secondary"
           >
-            ← Lezione {prev.number}
+            ← Lezione {lessonOrder(prev)}
           </a>
         ) : (
           <span />
@@ -106,7 +108,7 @@ const pageTitle = `Lezione ${lesson.number}: ${lesson.title}`;
             href={lessonPath(series.id, next.number)}
             class="btn-secondary"
           >
-            Lezione {next.number} →
+            Lezione {lessonOrder(next)} →
           </a>
         ) : (
           <span />
